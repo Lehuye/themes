@@ -1,0 +1,33 @@
+<div
+  class="max-w-7xl mx-auto mb-4 mt-4 p-4 dark:bg-[#0d1a28] dark:border-zinc-800"
+>
+  <!-- 关键在这里：6 列网格 -->
+  <div
+    id="articles-container"
+    class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-4"
+  >
+
+{{ range sort (where (where .Site.RegularPages "Section" "posts") "Params.categories" "intersect" (slice "授权")) ".Params.index" "asc" }}
+  {{ if eq .Params.position "home" }}
+    {{ $context := dict
+      "Title" .Title
+      "Uuid" .Params.uuid
+      "Tags" .Params.tags
+      "Position" .Params.position
+      "Sitetitle" .Site.Title
+      "Permalink" .Permalink
+      "Date" .Date
+      "Type" .Params.type
+      "Image" .Params.image
+      "Protect" .Params.protect
+      "YouTube" .Params.youtube
+      "Bilibili" .Params.bilibili
+      "Desc" .Params.description
+      "Weight" .Params.weight
+      "Index" .Params.index
+    }}
+    {{ template "home/pic.html" $context }}
+  {{ end }}
+{{ end }}
+  </div>
+</div>
