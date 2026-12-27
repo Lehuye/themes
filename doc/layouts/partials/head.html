@@ -2,13 +2,67 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>
-    {{ if .IsHome }}{{ .Site.Title }} | {{ .Site.Params.slogan }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}
-  </title>
-  <meta name="description" content="{{ if .IsHome }}{{ .Site.Params.description }}{{ else }}{{ .Description | default .Summary | plainify | truncate 156 }}{{ end }}" />
+  {{/* ========================================================================
+       基础 SEO：title / description / keywords / author / robots
+       ======================================================================== */}}
+  {{- $pageDescription := .Description | default .Summary | plainify | truncate 156 -}}
+  {{- $title := cond .IsHome (printf "%s | %s" .Site.Title .Site.Params.slogan) (printf "%s | %s" .Title .Site.Title) -}}
+  {{- $description := cond .IsHome .Site.Params.description $pageDescription -}}
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $description }}" />
   <meta name="keywords" content="{{ with .Site.Params.keywords }}{{ delimit . ", " }}{{ end }}" />
   <meta name="author" content="{{ .Site.Params.author }}" />
-  <link rel="icon" href="{{ "favicon.ico" | relURL }}" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+
+  {{/* 规范链接：生产构建通过 --baseURL 指向正式域名，.Permalink 即绝对地址 */}}
+  <link rel="canonical" href="{{ .Permalink }}" />
+
+  {{/* ========================================================================
+       站点图标：资产放在各内容仓 static/ 下，缺失则不输出对应标签，避免 404
+       ======================================================================== */}}
+  {{ if fileExists "static/favicon.ico" }}<link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="any" />{{ end }}
+  {{ if fileExists "static/favicon-32x32.png" }}<link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32.png" | relURL }}" />{{ end }}
+  {{ if fileExists "static/apple-touch-icon.png" }}<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}" />{{ end }}
+  {{ if fileExists "static/site.webmanifest" }}<link rel="manifest" href="{{ "site.webmanifest" | relURL }}" />{{ end }}
+
+  {{/* RSS 自动发现（outputs 已生成 index.xml） */}}
+  {{ range .AlternativeOutputFormats }}
+    <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink | safeURL }}" />
+  {{ end }}
+
+  {{/* ========================================================================
+       Open Graph / Twitter Card
+       分享图：params.ogImage 显式指定，或自动使用 static/og.png
+       ======================================================================== */}}
+  {{- $ogImage := .Site.Params.ogImage | default (cond (fileExists "static/og.png") "og.png" "") -}}
+  <meta property="og:site_name" content="{{ .Site.Title }}" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}" />
+  <meta property="og:title" content="{{ $title }}" />
+  <meta property="og:description" content="{{ $description }}" />
+  <meta property="og:url" content="{{ .Permalink }}" />
+  {{ with $ogImage }}
+    <meta property="og:image" content="{{ . | absURL }}" />
+    <meta property="og:image:alt" content="{{ $.Site.Title }}" />
+  {{ end }}
+  <meta name="twitter:card" content="{{ if $ogImage }}summary_large_image{{ else }}summary{{ end }}" />
+  <meta name="twitter:title" content="{{ $title }}" />
+  <meta name="twitter:description" content="{{ $description }}" />
+  {{ with $ogImage }}<meta name="twitter:image" content="{{ . | absURL }}" />{{ end }}
+  {{ with .Site.Params.twitterSite }}<meta name="twitter:site" content="{{ . }}" />{{ end }}
+
+  {{/* ========================================================================
+       搜索引擎站长验证（hugo.toml [params] 填写验证码，留空不输出）
+       ======================================================================== */}}
+  {{ with .Site.Params.baiduVerify }}<meta name="baidu-site-verification" content="{{ . }}" />{{ end }}
+  {{ with .Site.Params.googleVerify }}<meta name="google-site-verification" content="{{ . }}" />{{ end }}
+  {{ with .Site.Params.bingVerify }}<meta name="msvalidate.01" content="{{ . }}" />{{ end }}
+
+  {{/* 结构化数据：WebSite / Organization / TechArticle / BreadcrumbList */}}
+  {{ partial "seo-schema.html" . }}
+
+  {{/* 统计脚本（可选，仅接受 hugo.toml 站点配置中的可信字符串） */}}
+  {{ with .Site.Params.analyticsScript }}{{ . | safeHTML }}{{ end }}
 
   {{/* ========================================================================
        文档站样式统一由共享主题仓 themes/css 实体维护，doc 主题通过

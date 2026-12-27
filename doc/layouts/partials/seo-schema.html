@@ -1,0 +1,75 @@
+{{- /*
+  SEO 结构化数据（JSON-LD）
+  - 全站：WebSite + Organization（publisher）
+  - 非首页（section / page）：BreadcrumbList
+  - 文档单页：TechArticle（含发布/修改时间，日期异常时省略）
+  数据全部来自站点配置与页面 front matter，不输出空字段。
+*/ -}}
+
+{{- $site := .Site -}}
+
+{{- /* Organization logo：优先 params.brand.logo，其次站点 static 图标 */ -}}
+{{- $logo := "" -}}
+{{- with $site.Params.brand.logo }}{{ $logo = . | absURL }}{{ end -}}
+{{- if not $logo -}}
+  {{- if fileExists "static/apple-touch-icon.png" }}{{ $logo = "apple-touch-icon.png" | absURL }}{{ end -}}
+{{- end -}}
+
+{{- $org := dict
+  "@type" "Organization"
+  "name" $site.Title
+  "url" $site.BaseURL
+  "description" $site.Params.description
+-}}
+{{- with $logo }}{{ $org = merge $org (dict "logo" .) }}{{ end -}}
+
+{{- $website := dict
+  "@context" "https://schema.org"
+  "@type" "WebSite"
+  "name" $site.Title
+  "url" $site.BaseURL
+  "description" $site.Params.description
+  "inLanguage" "zh-CN"
+  "publisher" $org
+-}}
+<script type="application/ld+json">{{ $website | jsonify | safeJS }}</script>
+
+{{- /* 面包屑与 single.html / list.html 可见导航保持一致：首页 / 文档 / 当前页 */ -}}
+{{- if or .IsPage .IsSection -}}
+  {{- $crumbs := slice -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 1 "name" "首页" "item" ("/" | absURL)) -}}
+  {{- if .IsPage -}}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" "文档" "item" ("/docs/" | absURL)) -}}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink) -}}
+  {{- else -}}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink) -}}
+  {{- end -}}
+  {{- $breadcrumb := dict
+    "@context" "https://schema.org"
+    "@type" "BreadcrumbList"
+    "itemListElement" $crumbs
+  -}}
+  <script type="application/ld+json">{{ $breadcrumb | jsonify | safeJS }}</script>
+{{- end -}}
+
+{{- if .IsPage -}}
+  {{- $datePublished := "" -}}
+  {{- if and .Date (gt .Date.Year 2000) }}{{ $datePublished = .Date.Format "2006-01-02T15:04:05Z07:00" }}{{ end -}}
+  {{- $dateModified := "" -}}
+  {{- if and .Lastmod (gt .Lastmod.Year 2000) }}{{ $dateModified = .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}{{ end -}}
+
+  {{- $article := dict
+    "@context" "https://schema.org"
+    "@type" "TechArticle"
+    "headline" .Title
+    "description" (.Description | default .Summary | plainify | truncate 300)
+    "url" .Permalink
+    "mainEntityOfPage" .Permalink
+    "inLanguage" "zh-CN"
+    "author" $org
+    "publisher" $org
+  -}}
+  {{- with $datePublished }}{{ $article = merge $article (dict "datePublished" .) }}{{ end -}}
+  {{- with $dateModified }}{{ $article = merge $article (dict "dateModified" .) }}{{ end -}}
+  <script type="application/ld+json">{{ $article | jsonify | safeJS }}</script>
+{{- end -}}
