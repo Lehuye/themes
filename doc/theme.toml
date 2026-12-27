@@ -1,0 +1,5 @@
+name = "doc"
+description = "jeminw 操作文档 Hugo 主题：仅含 layouts 与脚本；样式由同级 themes/css 经 static/css 软链提供"
+author = "jeminw"
+license = "MIT"
+min_version = "0.147.0"

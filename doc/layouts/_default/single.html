@@ -1,0 +1,53 @@
+{{ define "main" }}
+<main class="doc-layout doc-layout--article">
+  <div class="doc-layout__sidebar">
+    {{ partial "docs-nav.html" . }}
+  </div>
+
+  <article class="doc-layout__article">
+    <nav class="doc-breadcrumb" aria-label="面包屑">
+      <a href="{{ "/" | relURL }}">首页</a>
+      <span class="doc-breadcrumb__sep">/</span>
+      <a href="{{ "/docs/" | relURL }}">文档</a>
+      <span class="doc-breadcrumb__sep">/</span>
+      <span class="doc-breadcrumb__current">{{ .Title }}</span>
+    </nav>
+
+    <header class="doc-page-head">
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p class="doc-page-desc">{{ . }}</p>{{ end }}
+      <div class="doc-page-meta">
+        <span>更新于 {{ .Date.Format "2006-01-02" }}</span>
+        <span class="doc-page-meta__dot">·</span>
+        <span>约 {{ .ReadingTime }} 分钟读完</span>
+      </div>
+    </header>
+
+    <div class="doc-content markdown-body">
+      {{ .Content }}
+    </div>
+
+    <nav class="doc-pager" aria-label="上一篇 / 下一篇">
+      {{ with .PrevInSection }}
+        <a class="doc-pager__link doc-pager__prev" href="{{ .RelPermalink }}">
+          <span class="doc-pager__label">← 上一篇</span>
+          <span class="doc-pager__title">{{ .Title }}</span>
+        </a>
+      {{ else }}<span class="doc-pager__placeholder"></span>{{ end }}
+      {{ with .NextInSection }}
+        <a class="doc-pager__link doc-pager__next" href="{{ .RelPermalink }}">
+          <span class="doc-pager__label">下一篇 →</span>
+          <span class="doc-pager__title">{{ .Title }}</span>
+        </a>
+      {{ end }}
+    </nav>
+  </article>
+
+  <aside class="doc-layout__toc">
+    <div class="doc-toc">
+      <div class="doc-toc__title">本页目录</div>
+      <div class="doc-toc__body">{{ .TableOfContents }}</div>
+    </div>
+  </aside>
+</main>
+{{ end }}

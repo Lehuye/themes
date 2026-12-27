@@ -1,0 +1,250 @@
+/* ============================================================================
+   tokens.css —— 与主题无关的设计令牌（尺寸 / 间距 / 字体 / 圆角 / 层级 / 动效）
+   规则：
+   1. 只有这里放「与主题无关」的值；颜色一律进 theme-dark.css / theme-light.css。
+   2. 组件里禁止出现裸像素做间距、字号、圆角（除非是 1px 边框或图标固定尺寸）。
+   3. 新增令牌必须在这里写明用途注释。
+   ============================================================================ */
+:root {
+  /* ---------- 字体 ---------- */
+  --font-family-base: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-family-mono: Consolas, 'Cascadia Mono', 'JetBrains Mono', monospace;
+
+  --font-size-2xs: 0.625rem;  /* 10px 密集面板（媒体库缩略信息） */
+  --font-size-xs: 0.75rem;   /* 12px 说明文字 */
+  --font-size-sm: 0.875rem;  /* 14px 正文 */
+  --font-size-base: 1rem;    /* 16px 基准 */
+  --font-size-lg: 1.125rem;  /* 18px 小标题 */
+  --font-size-xl: 1.25rem;   /* 20px 标题 */
+  --font-size-xxl: 1.5rem;   /* 24px 章标题 */
+  --font-size-3xl: 2rem;     /* 32px 大标题 */
+  --font-size-4xl: 2.5rem;   /* 40px 首屏标题 */
+
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.25;
+  --line-height-snug: 1.375;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.625;
+  --line-height-loose: 2;
+
+  /* 字距（全大写标签 / 小标题的疏排） */
+  --letter-spacing-tight: 0.5px;
+  --letter-spacing-base: 1px;
+  --letter-spacing-wide: 1.5px;
+  --letter-spacing-wider: 2px;
+
+  /* ---------- 间距（4px 栅格） ---------- */
+  --spacing-xxs: 0.125rem; /* 2px */
+  --spacing-xs: 0.25rem;   /* 4px */
+  --spacing-sm: 0.5rem;    /* 8px */
+  --spacing-md: 1rem;      /* 16px */
+  --spacing-lg: 1.5rem;    /* 24px */
+  --spacing-xl: 2rem;      /* 32px */
+  --spacing-2xl: 3rem;     /* 48px */
+
+  /* ---------- 像素档间距（密集面板专用：媒体库、弹窗、上传队列） ----------
+     常规布局请用上面的 4px 栅格 --spacing-*；这里给「10px / 6px 这种半档」
+     一个名字，避免组件里写裸像素。数字就是像素值。 */
+  --space-2: 0.125rem;   /* 2px  */
+  --space-4: 0.25rem;    /* 4px  */
+  --space-6: 0.375rem;   /* 6px  */
+  --space-8: 0.5rem;     /* 8px  */
+  --space-9: 0.5625rem;  /* 9px  */
+  --space-10: 0.625rem;  /* 10px */
+  --space-11: 0.6875rem; /* 11px */
+  --space-12: 0.75rem;   /* 12px */
+  --space-14: 0.875rem;  /* 14px */
+  --space-16: 1rem;      /* 16px */
+  --space-18: 1.125rem;  /* 18px */
+  --space-20: 1.25rem;   /* 20px */
+  --space-22: 1.375rem;  /* 22px */
+  --space-24: 1.5rem;    /* 24px */
+  --space-28: 1.75rem;   /* 28px */
+  --space-32: 2rem;      /* 32px */
+  --space-36: 2.25rem;   /* 36px */
+  --space-40: 2.5rem;    /* 40px */
+  --space-46: 2.875rem;  /* 46px */
+  --space-48: 3rem;      /* 48px */
+  --space-50: 3.125rem;  /* 50px */
+  --space-60: 3.75rem;   /* 60px */
+  --space-64: 4rem;      /* 64px */
+
+  /* ---------- 圆角 ---------- */
+  /* 中等圆角：控件/卡片/面板统一走令牌，组件里写 var(--radius-*) 自动跟随 */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
+
+  /* ---------- 边框 ---------- */
+  --border-width: 1px;
+  --border-width-thick: 2px;
+
+  /* ---------- 窗口与页面骨架 ---------- */
+  --layout-window-height: var(--app-vh, 100vh);
+  --layout-window-width: 100vw;
+  --layout-header-height: 42px;
+  --layout-footer-height: 32px;
+  --home-header-height: 56px;
+  /* 门户贴边侧栏：窄 rail 宽度，贴边无外边距，content 同侧留白与之联动 */
+  --home-side-width: 68px;
+  --home-side-gap: 0px;
+  --home-side-content-gap: var(--spacing-lg);
+  --setting-header-height: 64px;
+
+  /* ---------- 顶栏三档骨架（header 公共变体共用） ---------- */
+  --shell-nav-height: 69px;   /* 门户型：welcome / excel / project */
+  --subpage-header-height: 50px; /* 后台型：项目 / 订单 / 通用内页 */
+  --tool-bar-height: 42px;     /* 工具型：画布 / 设计工具条 */
+
+  /* 品牌字标三档高度（宽度自适应，fill 跟随文字色） */
+  --brand-logo-xl: 32px;       /* 门户顶栏大标 */
+  --brand-logo-lg: 24px;       /* 门户顶栏 */
+  --brand-logo-md: 20px;       /* 后台顶栏 */
+  --brand-logo-sm: 12px;       /* 工具条 / 侧栏 */
+  --layout-main-width: 960px;
+  --layout-main-height: calc(
+    var(--layout-window-height) - var(--layout-header-height) - var(--layout-footer-height)
+  );
+  --layout-section-padding: var(--spacing-md);
+
+  /* ---------- 响应式布局基准（三档覆盖：PC 默认 / 平板 ≤1024 / 手机 ≤768） ----------
+     组件网格、卡片间距、页面内边距统一引用这组变量，不再各写死媒体查询。 */
+  --layout-page-pad: var(--spacing-lg);   /* 页面左右内边距 */
+  --layout-section-gap: var(--spacing-2xl); /* 区块与区块纵向间距 */
+  --card-gap: var(--spacing-md);         /* 卡片网格间距 */
+  --card-pad: var(--spacing-md);         /* 卡片内边距 */
+  --thumb-size: 40px;                    /* 项目/素材缩略图边长 */
+  --grid-min-col: 200px;                 /* 网格 auto-fill 的最小列宽 */
+  --card-title-size: var(--font-size-xs);
+
+  /* ---------- 组件尺寸 ---------- */
+  --component-item-height: 2rem;        /* 列表最小可点击高度 */
+  --component-selected-item-height: 2rem;
+  --component-input-height: 1.75rem;
+  --component-button-height: 2.5rem;
+  --component-icon-size: 1rem;
+  --component-icon-size-lg: 1.5rem;
+  --component-search-input-height: 80px;
+  --input-height: 48px;
+
+  /* 业务面板尺寸（仍放这里，便于统一调） */
+  --storyboard-list-width: 320px;
+  --display-height: 60vh;
+  --prompt-height: 30vh;
+  --banner-header-height: 80px;
+  --banner-footer-height: 80px;
+  --banner-main-height: calc(
+    var(--app-vh, 100vh) - var(--banner-header-height) - var(--banner-footer-height)
+  );
+
+  /* ---------- 启动台（Launchpad，shell-dash） ----------
+     应用格与图标底盘是成套尺寸，改一处要一起改，所以单独给名字，
+     组件里不再出现 calc(48px * 1.6) 这种算式。 */
+  --launchpad-item-width: 96px;      /* 应用格宽度（桌面）：64 图标 + 两行名字 */
+  --launchpad-item-width-sm: 76px;   /* 应用格宽度（≤768） */
+  --launchpad-icon-box: 64px;        /* 图标底盘边长（桌面） */
+  --launchpad-icon-box-sm: 56px;     /* 图标底盘边长（≤768） */
+  --launchpad-icon-size: 32px;       /* 图标本体尺寸 */
+  --launchpad-flag-line: 14px;       /* 「最近」角标的行高（10px 字高 + 上下留白） */
+
+  /* ---------- 模糊 ---------- */
+  --backdrop-blur-sm: blur(4px);
+  --backdrop-blur: blur(10px);
+  --backdrop-blur-md: blur(12px);
+  --backdrop-blur-lg: blur(16px);
+  --backdrop-blur-xl: blur(20px);
+  --backdrop-blur-2xl: blur(30px);
+
+  /* ---------- 图标反色 ----------
+     图标素材是黑色稿件（fill=black），直接放到深色底上会看不见，
+     所以统一在容器上 filter 反白；浅色主题不需要反色，置 none 即可。
+     组件里写 filter: var(--icon-invert); 不要写死 brightness(0) invert(1) */
+  --icon-invert: brightness(0) invert(1);
+  /* ---------- 卡片表面色（主题在各 theme-*.css 覆盖） ----------
+     浅色主题：白；深色主题：深面板。组件里不要再写死 --color-static-white
+     当卡片底色，否则深色主题下卡片会是一块白、文字图标对比翻车。 */
+  --color-surface: var(--color-static-white);
+  /* ---------- 过渡 ---------- */
+  --transition-fast: 150ms;
+  --transition-base: 200ms;
+  --transition-slow: 300ms;
+  --transition-normal: var(--transition-base);
+  --transition-ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---------- 层级（全项目统一，禁止 2147483647 这类魔法数） ---------- */
+  --z-base: 1;
+  --z-raised: 2;
+  --z-toolbar: 9;
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+}
+
+/* 浅色主题：图标保持黑色稿件原样，不再反白 */
+:root[theme='light'],
+:root[theme='morandi-light'] {
+  --icon-invert: none;
+}
+
+/* ---------- 顶栏骨架自适应 ----------
+   三档变体共用同一组高度，断点只改 token，组件里不再各写一遍媒体查询。
+   1024 平板横屏 / 768 平板竖屏 / 640 手机 */
+@media (max-width: 1024px) {
+  :root {
+    --shell-nav-height: 60px;
+    --subpage-header-height: 46px;
+    --brand-logo-lg: 14px;
+    /* 平板：间距与缩略图收一档，网格最小列宽略缩 */
+    --layout-page-pad: var(--spacing-md);
+    --layout-section-gap: var(--spacing-xl);
+    --card-gap: var(--spacing-sm);
+    --card-pad: var(--spacing-sm);
+    --thumb-size: 36px;
+    --grid-min-col: 180px;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --shell-nav-height: 56px;
+    --subpage-header-height: 44px;
+    --tool-bar-height: 40px;
+    --brand-logo-md: 12px;
+    /* 手机：单列/双列布局基准，卡片进一步压缩 */
+    --layout-page-pad: var(--spacing-sm);
+    --layout-section-gap: var(--spacing-lg);
+    --card-gap: var(--spacing-sm);
+    --card-pad: var(--spacing-sm);
+    --thumb-size: 34px;
+    --grid-min-col: 150px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --shell-nav-height: 52px;
+    --subpage-header-height: 44px;
+    --tool-bar-height: 38px;
+    --brand-logo-lg: 13px;
+    --layout-section-padding: var(--spacing-sm);
+    /* 手机窄屏：紧凑间距、更小缩略图 */
+    --layout-page-pad: var(--spacing-sm);
+    --card-gap: var(--spacing-xs);
+    --card-pad: var(--spacing-xs);
+    --thumb-size: 32px;
+    --grid-min-col: 140px;
+  }
+}

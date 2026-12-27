@@ -1,0 +1,60 @@
+{{ define "main" }}
+<main class="doc-home">
+  <!-- 首屏 Hero（文案全部由 hugo.toml [params.home] 提供，缺省回退 jeminw） -->
+  <section class="doc-hero">
+    <div class="doc-hero__inner">
+      <span class="doc-hero__eyebrow">{{ .Site.Params.home.eyebrow | default "JEMINW · 节点式 AI 创作工作台" }}</span>
+      <h1 class="doc-hero__title">{{ .Site.Params.home.title | default "一句话搭好你的<br />AI 创作链路" | safeHTML }}</h1>
+      <p class="doc-hero__desc">{{ .Site.Params.home.desc | default "在一张画布上把文本、图片、音频、视频的<strong>生成</strong>、单条素材的<strong>编辑</strong>与多素材的<strong>后期</strong>串成流程；工具计费、素材、项目与账号统一管理。这里是 jeminw 的完整操作文档。" | safeHTML }}</p>
+      <div class="doc-hero__actions">
+        <a class="doc-btn doc-btn--primary doc-btn--lg" href="{{ .Site.Params.home.startURL | default "/docs/getting-started/" | relURL }}">{{ .Site.Params.home.startText | default "开始使用" }}</a>
+        <a class="doc-btn doc-btn--outline doc-btn--lg" href="{{ .Site.Params.home.browseURL | default "/docs/" | relURL }}">{{ .Site.Params.home.browseText | default "浏览全部文档" }}</a>
+      </div>
+      <ul class="doc-hero__points">
+        {{ $points := .Site.Params.home.points }}
+        {{ if not $points }}{{ $points = slice "六类创作节点" "画布连线编排" "后端统一计费" "本地优先存储" }}{{ end }}
+        {{ range $points }}
+        <li>{{ . }}</li>
+        {{ end }}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 章节卡片（自动读取 Section=docs 的全部页面，按 weight 排序） -->
+  <section class="doc-section">
+    <div class="doc-section__head">
+      <h2>{{ .Site.Params.home.sectionTitle | default "文档章节" }}</h2>
+      <p>{{ .Site.Params.home.sectionSub | default "按使用顺序组织，新手建议从「快速开始」依次读起；老用户可直接跳到对应章节。" }}</p>
+    </div>
+    <div class="doc-card-grid">
+      {{ $pages := where .Site.RegularPages "Section" "docs" }}
+      {{ range $pages.ByWeight }}
+        <a class="doc-card" href="{{ .RelPermalink }}">
+          {{ with .Params.chapter }}<span class="doc-card__index">{{ . }}</span>{{ end }}
+          <h3 class="doc-card__title">{{ .Title }}</h3>
+          <p class="doc-card__desc">{{ .Description | default .Summary | plainify | truncate 90 }}</p>
+          <span class="doc-card__more">阅读本章 →</span>
+        </a>
+      {{ end }}
+    </div>
+  </section>
+
+  <!-- 产品 / 会员特性卡（由 [params.home.features] 配置，未配置则不渲染） -->
+  {{ with .Site.Params.home.features }}
+  <section class="doc-section doc-features">
+    <div class="doc-section__head">
+      <h2>{{ $.Site.Params.home.featuresTitle | default "这套工作台能做什么" }}</h2>
+    </div>
+    <div class="doc-feature-grid">
+      {{ range . }}
+      <div class="doc-feature">
+        <div class="doc-feature__icon" aria-hidden="true">{{ partial "doc-icon.html" (dict "name" .icon) }}</div>
+        <h3>{{ .title }}</h3>
+        <p>{{ .desc }}</p>
+      </div>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+</main>
+{{ end }}

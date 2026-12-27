@@ -1,0 +1,37 @@
+{{ define "main" }}
+<main class="doc-layout doc-layout--list">
+  <div class="doc-layout__sidebar">
+    {{ partial "docs-nav.html" . }}
+  </div>
+
+  <div class="doc-layout__content">
+    <nav class="doc-breadcrumb" aria-label="面包屑">
+      <a href="{{ "/" | relURL }}">首页</a>
+      <span class="doc-breadcrumb__sep">/</span>
+      <span>文档总览</span>
+    </nav>
+
+    <header class="doc-page-head">
+      <h1>{{ .Title }}</h1>
+      {{ with .Description }}<p class="doc-page-desc">{{ . }}</p>{{ end }}
+    </header>
+
+    <div class="doc-content markdown-body">
+      {{ .Content }}
+    </div>
+
+    <div class="doc-card-grid doc-card-grid--list">
+      {{ range (where .Site.RegularPages "Section" "docs").ByWeight }}
+        <a class="doc-card doc-card--row" href="{{ .RelPermalink }}">
+          {{ with .Params.chapter }}<span class="doc-card__index">{{ . }}</span>{{ end }}
+          <div class="doc-card__body">
+            <h3 class="doc-card__title">{{ .Title }}</h3>
+            <p class="doc-card__desc">{{ .Description | default .Summary | plainify | truncate 110 }}</p>
+          </div>
+          <span class="doc-card__more">→</span>
+        </a>
+      {{ end }}
+    </div>
+  </div>
+</main>
+{{ end }}

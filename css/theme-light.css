@@ -1,0 +1,240 @@
+/* ============================================================================
+   theme-light.css —— 浅色主题
+   键名顺序与 theme-morandi-light.css 严格一致；差异只在取值。
+   ============================================================================ */
+:root[theme='light'] {
+  /* ---------- 灰阶基础 ---------- */
+  --bg-100: #ffffff;
+  --bg-90: #f8f9fa;
+  --bg-80: #ffffff;
+  --bg-70: #e9ecef;
+  --bg-60: #f1f3f5;
+  --bg-50: #ffffff;
+  --bg-40: #dee2e6;
+  --bg-30: #ced4da;
+  --bg-20: #adb5bd;
+  --bg-10: #868e96;
+
+  /* ---------- 背景 ---------- */
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f8f9fa;
+  --color-bg-tertiary: #e9ecef;
+  --color-bg-elevated: #ffffff;
+  --color-bg-overlay: rgba(0, 0, 0, 0.5);
+  --color-bg-backdrop: rgba(0, 0, 0, 0.3);
+  --color-bg-glass: rgba(255, 255, 255, 0.7);
+  --color-bg-card: #ffffff;
+  --color-bg-panel: rgba(255, 255, 255, 0.9);
+  --color-bg-input: #ffffff;
+  --color-bg-hover: rgba(0, 140, 134, 0.12);
+  --color-bg-default: #f8f9fa;
+  --color-bg-tab: #f9f9f9;
+  --color-bg-container: var(--color-bg-panel);
+  --color-bg-disabled: #f1f3f5;
+  --color-bg-selected: rgba(0, 140, 134, 0.12);
+
+  /* ---------- 文本 ---------- */
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #4a5568;
+  --color-text-tertiary: #718096;
+  --color-text-disabled: #a0aec0;
+  --color-text-inverse: #ffffff;
+  --color-text-link: #008c86;
+  --color-text-link-hover: #006864;
+  --color-text-input: #4a5568;
+  --color-text-placeholder: #a0aec0;
+  --color-text-content: #4a5568;
+  --color-text-description: #718096;
+  --color-text-detail: #718096;
+
+  /* ---------- 边框 ---------- */
+  --color-border-primary: rgba(0, 0, 0, 0.1);
+  --color-border-strong: rgba(0, 0, 0, 0.18);
+  --color-border-secondary: rgba(0, 0, 0, 0.08);
+  --color-border-tertiary: rgba(0, 0, 0, 0.06);
+  --color-border-focus: rgba(0, 140, 134, 0.5);
+  --color-border-hover: rgba(0, 140, 134, 0.35);
+  --color-border-active: var(--color-orange);
+  --color-border-disabled: rgba(0, 0, 0, 0.04);
+
+  /* ---------- 默认灰 ---------- */
+  --color-default-50: #f9fafb;
+  --color-default-100: #f3f4f6;
+  --color-default-200: #e5e7eb;
+  --color-default-300: #d1d5db;
+  --color-default-400: #9ca3af;
+  --color-default-500: #6b7280;
+  --color-default-600: #4b5563;
+  --color-default-700: #374151;
+  --color-default-800: #1f2937;
+  --color-default-900: #111827;
+
+  /* ---------- Primary 青（暗色 #00fff7 的亮色落地版，保证白底可读） ---------- */
+  --color-primary: #008c86;
+  --color-primary-rgb: 0, 140, 134;
+  --color-primary-50: #e0fffd;
+  --color-primary-100: #b3fffb;
+  --color-primary-200: #80fff8;
+  --color-primary-300: #33fff4;
+  --color-primary-400: #00cfc8;
+  --color-primary-500: #008c86;
+  --color-primary-600: #007a75;
+  --color-primary-700: #006864;
+  --color-primary-800: #005653;
+  --color-primary-900: #004441;
+  --color-primary-bg: rgba(0, 140, 134, 0.12);
+  --color-primary-bg-light: rgba(0, 140, 134, 0.08);
+  --color-primary-bg-strong: rgba(0, 140, 134, 0.2);
+  --color-primary-hover: rgba(0, 140, 134, 0.15);
+  /* 引导 / 新建入口卡浅底：比普通卡更明显的主色 tint */
+  --color-primary-soft: rgba(0, 140, 134, 0.16);
+  --color-primary-soft-hover: rgba(0, 140, 134, 0.24);
+
+  /* ---------- Success 绿 ---------- */
+  --color-success-50: #e8f5e9;
+  --color-success-100: #c8e6c9;
+  --color-success-200: #a5d6a7;
+  --color-success-300: #81c784;
+  --color-success-400: #66bb6a;
+  --color-success-500: #4caf50;
+  --color-success-600: #43a047;
+  --color-success-700: #388e3c;
+  --color-success-800: #2e7d32;
+  --color-success-900: #1b5e20;
+  --color-success-bg: rgba(76, 175, 80, 0.12);
+  --color-success-bg-light: rgba(76, 175, 80, 0.08);
+  --color-success-bg-strong: rgba(76, 175, 80, 0.2);
+  --color-success-hover: rgba(76, 175, 80, 0.15);
+
+  /* ---------- Warning 橙 ---------- */
+  --color-warning-50: #fff3e0;
+  --color-warning-100: #ffe0b2;
+  --color-warning-200: #ffcc80;
+  --color-warning-300: #ffb74d;
+  --color-warning-400: #ffa726;
+  --color-warning-500: #ff9800;
+  --color-warning-600: #fb8c00;
+  --color-warning-700: #f57c00;
+  --color-warning-800: #ef6c00;
+  --color-warning-900: #e65100;
+  --color-warning-bg: rgba(255, 152, 0, 0.12);
+  --color-warning-bg-light: rgba(255, 152, 0, 0.08);
+  --color-warning-bg-strong: rgba(255, 152, 0, 0.2);
+  --color-warning-hover: rgba(255, 152, 0, 0.15);
+
+  /* ---------- Error 红 ---------- */
+  --color-error-50: #ffebee;
+  --color-error-100: #ffcdd2;
+  --color-error-200: #ef9a9a;
+  --color-error-300: #e57373;
+  --color-error-400: #ef5350;
+  --color-error-500: #f44336;
+  --color-error-600: #e53935;
+  --color-error-700: #d32f2f;
+  --color-error-800: #c62828;
+  --color-error-900: #b71c1c;
+  --color-error-bg: rgba(244, 67, 54, 0.12);
+  --color-error-bg-light: rgba(244, 67, 54, 0.08);
+  --color-error-bg-strong: rgba(244, 67, 54, 0.2);
+  --color-error-hover: rgba(244, 67, 54, 0.15);
+  --color-danger: var(--color-error-500);
+
+  /* ---------- Info 青 ---------- */
+  --color-info-50: #e0f7fa;
+  --color-info-100: #b2ebf2;
+  --color-info-200: #80deea;
+  --color-info-300: #4dd0e1;
+  --color-info-400: #26c6da;
+  --color-info-500: #00bcd4;
+  --color-info-600: #00acc1;
+  --color-info-700: #0097a7;
+  --color-info-800: #00838f;
+  --color-info-900: #006064;
+  --color-info-bg: rgba(0, 188, 212, 0.12);
+  --color-info-bg-light: rgba(0, 188, 212, 0.08);
+  --color-info-bg-strong: rgba(0, 188, 212, 0.2);
+  --color-info-hover: rgba(0, 188, 212, 0.15);
+
+  /* ---------- Neutral ---------- */
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-200: #eeeeee;
+  --color-neutral-300: #e0e0e0;
+  --color-neutral-400: #bdbdbd;
+  --color-neutral-500: #9e9e9e;
+  --color-neutral-600: #757575;
+  --color-neutral-700: #616161;
+  --color-neutral-800: #424242;
+  --color-neutral-900: #212121;
+
+  /* ---------- 状态 ---------- */
+  --color-hover-bg: rgba(0, 0, 0, 0.08);
+  --color-hover-bg-light: rgba(0, 140, 134, 0.05);
+  --color-hover-bg-strong: rgba(0, 140, 134, 0.2);
+  --color-active-bg: rgba(0, 140, 134, 0.15);
+  --color-focus-ring: rgba(0, 140, 134, 0.3);
+  --color-selected-bg: rgba(0, 140, 134, 0.12);
+  --color-static-white: #ffffff;
+  --color-surface: var(--color-static-white);
+  --color-disabled: var(--color-text-disabled);
+  --color-disabled-bg: var(--color-bg-disabled);
+
+  /* ---------- 阴影 ---------- */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-base: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+  /* ---------- 滚动条 / 分割线 ---------- */
+  --color-scrollbar-thumb: rgba(180, 180, 180, 0.8);
+  --color-scrollbar-track: rgba(0, 0, 0, 0.05);
+  --color-scrollbar-track-hover: rgba(0, 0, 0, 0.08);
+  --color-divider: rgba(0, 0, 0, 0.12);
+  --color-hr: rgba(0, 0, 0, 0.08);
+
+  /* ---------- 按钮 ---------- */
+  --button-blur: blur(12px) saturate(150%);
+  --button-bg-default: var(--color-default-200);
+  --button-bg-default-hover: var(--color-default-300);
+  --button-text-default: var(--color-text-primary);
+  --button-bg-primary: var(--color-primary-800);
+  --button-bg-primary-hover: var(--color-primary-700);
+  --button-text-primary: #ffffff;
+  --button-border-primary: transparent;
+  --button-border-primary-hover: transparent;
+  --button-bg-active-primary: var(--color-primary-900);
+  --button-bg-secondary: var(--color-neutral-100);
+  --button-bg-secondary-hover: var(--color-neutral-200);
+  --button-text-secondary: var(--color-text-primary);
+  --button-bg-success: var(--color-success-500);
+  --button-bg-success-hover: var(--color-success-600);
+  --button-text-success: #ffffff;
+  --button-bg-warning: var(--color-warning-500);
+  --button-bg-warning-hover: var(--color-warning-600);
+  --button-text-warning: #ffffff;
+  --button-bg-error: var(--color-error-500);
+  --button-bg-error-hover: var(--color-error-600);
+  --button-text-error: #ffffff;
+  --button-border-color: var(--color-border-primary);
+  --button-border-hover: var(--color-border-hover);
+
+  /* ---------- 图标 ---------- */
+  --color-icon-primary: #2c3e50;
+  --color-icon-secondary: #718096;
+  --color-icon-disabled: #cbd5e0;
+  --icon-color: var(--color-icon-primary);
+
+  /* ---------- 强调色 ---------- */
+  --color-accent: #d4af37;
+  --color-accent-hover: #c89e2f;
+  --color-accent-rgb: 212, 175, 55;
+  --color-orange: rgb(228, 135, 5);
+
+  /* ---------- 会员金（付费区专用，横跨主题不跟主色走） ---------- */
+  --color-gold-100: #f3e3b8;
+  --color-gold-600: #b08a2e;
+  --color-gold-700: #8a6a1e;
+  --color-gold-ink: #1a1206;
+  --color-gold-rgb: 176, 138, 46;
+}

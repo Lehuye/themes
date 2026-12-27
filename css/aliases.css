@@ -1,0 +1,118 @@
+/* ============================================================================
+   aliases.css —— 旧变量名 → 规范令牌 的兼容层
+   背景：全项目还有 100+ 处 var(--theme-*)、var(--bg-*)、var(--text-*) 的老写法，
+   这些名字从来没有被定义过，等于纯失效。这里统一映射到 tokens/theme 里的规范名，
+   让老代码立刻恢复正常渲染，同时不给每个组件单独打补丁。
+
+   维护约定：
+   · 新代码禁止使用本文件里的任何左值；请直接用 tokens.css / theme-*.css 的规范名。
+   · 组件逐步迁移完成后，这里的键可以整段删除（删之前先跑一次全局 var() 扫描）。
+   ============================================================================ */
+:root {
+  /* ---------- 迁移指南（VAR_MIGRATION_GUIDE.md）里的 theme-* ---------- */
+  --theme-main-background: var(--color-bg-primary);
+  --theme-header-background: var(--color-bg-elevated);
+  --theme-card-background: var(--color-bg-card);
+  --theme-card-color: var(--color-bg-card);
+  --theme-drag-background: var(--color-bg-elevated);
+  --theme-overlay-background: var(--color-bg-overlay);
+  --theme-backdrop-background: var(--color-bg-backdrop);
+  --theme-glass-background: var(--color-bg-glass);
+  --theme-glass-backdrop: var(--backdrop-blur);
+  --theme-input-background: var(--color-bg-input);
+  --theme-secondary-color: var(--color-bg-secondary);
+
+  --theme-text-color: var(--color-text-primary);
+  --theme-font-color: var(--color-text-primary);
+  --theme-text-secondary: var(--color-text-secondary);
+  --theme-text-secondary-color: var(--color-text-secondary);
+  --theme-font-description-color: var(--color-text-tertiary);
+  --theme-reverse-color: var(--color-text-inverse);
+  --theme-link-color: var(--color-text-link);
+  --theme-button-font-color: var(--color-text-primary);
+  --theme-input-font-color: var(--color-text-secondary);
+
+  --theme-border: var(--color-border-primary);
+  --theme-border-color: var(--color-border-primary);
+  --theme-border-bottom: var(--color-border-secondary);
+  --theme-border-hover-color: var(--color-border-hover);
+  --theme-input-border: var(--color-border-primary);
+
+  --theme-accent-color: var(--color-accent);
+  --theme-accent-hover-color: var(--color-accent-hover);
+  --theme-danger-color: var(--color-error-500);
+  --theme-danger-hover-color: var(--color-error-600);
+  --theme-hover-background: var(--color-hover-bg-light);
+  --theme-box-shadow: var(--shadow-md);
+  --theme-scrollbar-thumb-color: var(--color-scrollbar-thumb);
+  --theme-svg-color: var(--color-icon-primary);
+
+  /* ---------- 简写色名 ---------- */
+  --bg: var(--color-bg-primary);
+  --bg-primary: var(--color-bg-primary);
+  --bg-secondary: var(--color-bg-secondary);
+  --bg-tertiary: var(--color-bg-tertiary);
+  --bg-panel: var(--color-bg-panel);
+  --bg-tag: var(--color-bg-elevated);
+  --hover: var(--color-hover-bg-light);
+  --hoverBackground: var(--color-hover-bg-light);
+  --border: var(--color-border-primary);
+  --border-primary: var(--color-border-primary);
+  --border-secondary: var(--color-border-secondary);
+  --color-border: var(--color-border-primary);
+  --primary: var(--color-primary);
+  --primary-light: var(--color-primary-400);
+  --accent-blue: var(--color-accent);
+  --text-primary: var(--color-text-primary);
+  --text-secondary: var(--color-text-secondary);
+  --text-tertiary: var(--color-text-tertiary);
+  --text-normal: var(--color-text-secondary);
+  --disabled: var(--color-text-disabled);
+  --color-button-primary: var(--color-primary-500);
+  /* 历史拼写错误（sencondary），只有老组件在用 */
+  --color-text-sencondary: var(--color-text-secondary);
+
+  /* ---------- 状态 ---------- */
+  --state-hover-background: var(--color-hover-bg);
+  --state-hover-input-border: var(--color-border-focus);
+  --state-hover-input-outline: var(--color-focus-ring);
+
+  /* ---------- 按钮 ---------- */
+  --button-background-color: var(--button-bg-secondary);
+  --button-hover-background-color: var(--button-bg-secondary-hover);
+  --button-text-color: var(--button-text-secondary);
+  --button-hover-text-color: var(--button-text-secondary);
+  --button-hover-border-color: var(--button-border-hover);
+
+  /* ---------- 间距 / 尺寸 ---------- */
+  --spacing: var(--spacing-md);
+  --spacing-s: var(--spacing-sm);
+  --spacing-sx: var(--spacing-xs);
+  --space-sm: var(--spacing-sm);
+  --space-md: var(--spacing-md);
+  --space-lg: var(--spacing-lg);
+  --space-xs: var(--spacing-xs);
+  --component-padding: var(--spacing-sm);
+  --components-input-height: var(--component-input-height);
+  --imageset-height: var(--component-icon-size);
+  --chat-height: calc(var(--layout-window-height) - var(--home-header-height));
+  --displayheight: var(--display-height);
+  --layout-backdrop: var(--color-bg-backdrop);
+  --layout-radius: var(--radius-md);
+  --border-radius: var(--radius-md);
+  /* 历史拼写错误（hight），只有设置面板在用 */
+  --setting-Header-hight: var(--setting-header-height);
+
+  /* ---------- 字体 ---------- */
+  --font-family: var(--font-family-base);
+  --font-size-2xl: var(--font-size-xxl);
+  --font-size-title: var(--font-size-xl);
+  --font-size-subtitle: var(--font-size-lg);
+  --font-size-large: var(--font-size-lg);
+  --font-size-md: var(--font-size-base);
+  --font-size-normal: var(--font-size-base);
+  --font-size-small: var(--font-size-sm);
+  /* 历史拼写错误（sx / xxs） */
+  --font-size-sx: var(--font-size-xs);
+  --font-size-xxs: var(--font-size-xs);
+}

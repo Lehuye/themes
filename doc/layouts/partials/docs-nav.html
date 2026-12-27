@@ -1,0 +1,23 @@
+{{ $current := . }}
+{{ $pages := where .Site.RegularPages "Section" "docs" }}
+<aside class="doc-sidebar" aria-label="文档章节导航">
+  <div class="doc-sidebar__title">文档章节</div>
+  <nav class="doc-sidebar__nav">
+    <ul class="doc-nav">
+      {{ range $pages.ByWeight }}
+        <li class="doc-nav__item">
+          <a
+            class="doc-nav__link{{ if eq .RelPermalink $current.RelPermalink }} is-active{{ end }}"
+            href="{{ .RelPermalink }}"
+          >
+            {{ with .Params.chapter }}<span class="doc-nav__index">{{ . }}</span>{{ end }}
+            <span class="doc-nav__label">{{ .Title }}</span>
+          </a>
+        </li>
+      {{ end }}
+    </ul>
+  </nav>
+  <div class="doc-sidebar__foot">
+    <a class="doc-sidebar__all" href="{{ "/docs/" | relURL }}">文档总览 →</a>
+  </div>
+</aside>

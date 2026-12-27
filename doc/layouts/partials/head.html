@@ -1,0 +1,39 @@
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>
+    {{ if .IsHome }}{{ .Site.Title }} | {{ .Site.Params.slogan }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}
+  </title>
+  <meta name="description" content="{{ if .IsHome }}{{ .Site.Params.description }}{{ else }}{{ .Description | default .Summary | plainify | truncate 156 }}{{ end }}" />
+  <meta name="keywords" content="{{ with .Site.Params.keywords }}{{ delimit . ", " }}{{ end }}" />
+  <meta name="author" content="{{ .Site.Params.author }}" />
+  <link rel="icon" href="{{ "favicon.ico" | relURL }}" />
+
+  {{/* ========================================================================
+       文档站样式统一由共享主题仓 themes/css 实体维护，doc 主题通过
+       static/css 软链引用，主题模板内不写任何样式。
+       按 jeminw src/css/import.css 的顺序引入，唯独不引入 shape.css：
+       shape.css 是应用内「全局 * { border:0 !important }」的去边框收口层，
+       会抹掉文档表格 / 代码块 / 引用所需边框；文档站在 doc-override.css 中
+       自行管理边框与排版。其余令牌、主题、reset、布局、组件、工具类完全共用。
+       ======================================================================== */}}
+  <link rel="stylesheet" href="{{ "css/tokens.css" | relURL }}" />
+  <link rel="stylesheet" href="{{ "css/theme-morandi-light.css" | relURL }}" />
+  <link rel="stylesheet" href="{{ "css/theme-morandi-brown.css" | relURL }}" />
+  <link rel="stylesheet" href="{{ "css/theme-gold.css" | relURL }}" />
+  <link rel="stylesheet" href="{{ "css/theme-dark.css" | relURL }}" />
+  <link rel="stylesheet" href="{{ "css/theme-light.css" | relURL }}" />
+  <link rel="stylesheet" href="{{ "css/aliases.css" | relURL }}" />
+  <link rel="stylesheet" href="{{ "css/base.css" | relURL }}" />
+  <link rel="stylesheet" href="{{ "css/layout.css" | relURL }}" />
+  <link rel="stylesheet" href="{{ "css/components.css" | relURL }}" />
+  <link rel="stylesheet" href="{{ "css/utilities.css" | relURL }}" />
+  <link rel="stylesheet" href="{{ "css/subpage.css" | relURL }}" />
+
+  {{/* GitHub Markdown 排版（作用域 .markdown-body），来自 themes/css/markdown */}}
+  <link rel="stylesheet" href="{{ "css/markdown/github-markdown-light.css" | relURL }}" />
+
+  {{/* 文档站适配层：解除应用壳约束、映射主题变量、文档布局与组件 */}}
+  <link rel="stylesheet" href="{{ "css/doc-override.css" | relURL }}" />
+</head>

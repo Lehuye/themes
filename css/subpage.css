@@ -1,0 +1,61 @@
+/* ============================================================================
+   subpage.css —— 二级页面骨架（顶栏 / 内容 / 底栏 三段式）
+   ============================================================================ */
+:root {
+  --subpage-footer-height: 0px;
+  --subpage-main-height: calc(
+    var(--layout-window-height) - var(--subpage-footer-height) - var(--subpage-header-height)
+  );
+}
+
+.subpage_header {
+  top: 0;
+  width: 100%;
+  height: var(--subpage-header-height);
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  padding-left: var(--spacing-md);
+  /* 右侧留出窗口控制按钮的位置（与底栏高度对齐） */
+  padding-right: var(--subpage-footer-height);
+  user-select: none;
+  -webkit-app-region: drag;
+}
+
+.app-header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  -webkit-app-region: no-drag;
+}
+
+.app-header-right {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  -webkit-app-region: no-drag;
+}
+
+.subpage_main {
+  height: var(--subpage-main-height);
+  padding-right: var(--spacing-md);
+  padding-left: var(--spacing-md);
+  overflow-y: auto;
+}
+
+/* 页面里没挂 FooterPart 时用这个类：别再按 38px 底栏扣高度，
+   否则正文下面会空出一条什么都放不了的白带 */
+.subpage_main--full {
+  --subpage-main-height: calc(var(--layout-window-height) - var(--subpage-header-height));
+  height: var(--subpage-main-height);
+}
+
+.subpage_footer {
+  height: var(--subpage-footer-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--spacing-md);
+}

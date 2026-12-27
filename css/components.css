@@ -1,0 +1,537 @@
+/* ============================================================================
+   components.css —— 跨应用复用的组件类
+   只放「多个应用都在用」的块：毛玻璃、图标尺寸、对话框骨架、卡片、列表项。
+   ============================================================================ */
+
+/* ---------- 毛玻璃 ---------- */
+/* .cover 与 .glass 视觉一致，保留双名兼容老代码 */
+.glass,
+.cover {
+  background-color: var(--color-bg-glass);
+  backdrop-filter: var(--backdrop-blur);
+  -webkit-backdrop-filter: var(--backdrop-blur);
+}
+
+.glass-strong {
+  background-color: var(--color-bg-elevated);
+  backdrop-filter: var(--backdrop-blur-xl);
+  -webkit-backdrop-filter: var(--backdrop-blur-xl);
+  border: var(--border-width) solid var(--color-border-primary);
+  box-shadow: var(--shadow-lg);
+}
+
+.glass_ultra {
+  background-color: var(--color-bg-backdrop);
+  backdrop-filter: var(--backdrop-blur-md);
+  -webkit-backdrop-filter: var(--backdrop-blur-2xl);
+  box-shadow: var(--shadow-lg);
+}
+
+.glass-dark {
+  background-color: var(--color-bg-overlay);
+  backdrop-filter: var(--backdrop-blur);
+  -webkit-backdrop-filter: var(--backdrop-blur);
+}
+
+.glass-dark-strong {
+  background-color: var(--color-bg-overlay);
+  backdrop-filter: var(--backdrop-blur-xl);
+  -webkit-backdrop-filter: var(--backdrop-blur-xl);
+  border: var(--border-width) solid var(--color-border-primary);
+  box-shadow: var(--shadow-md);
+}
+
+/* ---------- 图标尺寸 ---------- */
+/* 约定：类名 = .icon_<边长>；svg 的 fill 统一由此处接管 */
+[class*='icon_'] svg * {
+  fill: var(--color-icon-primary);
+  transition: fill var(--transition-base) var(--transition-ease);
+}
+
+.icon_8 svg {
+  width: 8px;
+}
+
+.icon_12 svg {
+  width: 12px;
+}
+
+.icon_16 svg {
+  width: 16px;
+}
+
+.icon_20 svg {
+  width: 20px;
+}
+
+.icon_24 {
+  width: 24px;
+  height: 24px;
+}
+
+.icon_24 svg {
+  width: 24px;
+  height: 24px;
+}
+
+.icon_32 svg {
+  width: 32px;
+}
+
+.icon_64 svg {
+  width: 64px;
+  height: 64px;
+}
+
+/* 只约束高度、宽度自适应的图标 */
+[class*='icon-height-'] svg {
+  width: auto;
+}
+
+.icon-height-8 svg {
+  height: 8px;
+}
+
+.icon_height_32 svg {
+  height: 32px;
+}
+
+/* 图标按钮（方形 2rem，hover 变色） */
+.icon_button {
+  height: var(--component-item-height);
+  min-width: var(--component-item-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background-color: var(--button-bg-default);
+  cursor: pointer;
+  transition: background-color var(--transition-base) var(--transition-ease);
+}
+
+.icon_button:hover {
+  background-color: var(--button-bg-default-hover);
+}
+
+.icon_button.danger:hover {
+  background-color: var(--color-error-500);
+}
+
+/* 旧写法：带外边距的图标按钮 */
+.iconbutton {
+  padding: var(--spacing-xs);
+  margin: var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  background-color: var(--button-bg-default);
+  cursor: pointer;
+}
+
+.icondisabled {
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+/* 返回箭头 */
+.icon_back {
+  width: var(--component-icon-size-lg);
+  height: var(--component-icon-size-lg);
+  background: transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-base) var(--transition-ease);
+}
+
+.icon_back:hover {
+  background-color: var(--color-hover-bg-light);
+}
+
+/* 顶栏图标槽位 */
+.icon_header {
+  width: var(--layout-header-height);
+  height: var(--layout-header-height);
+}
+
+/* 工具图标统一为白色描边（深色底栏用） */
+.toolsicon svg {
+  fill: var(--color-static-white);
+}
+
+/* 图标左右镜像 */
+.iconmirrorX {
+  transform: scaleX(-1);
+}
+
+.iconmirrorY {
+  transform: scaleY(-1);
+}
+
+/* ---------- 对话框骨架 ---------- */
+/* .mask 与 .dialog_mask 历史上是两份一样的实现，这里合并定义，两个名字都在 */
+.mask,
+.dialog_mask {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal-backdrop);
+  display: grid;
+  place-items: center;
+  background-color: var(--color-bg-backdrop);
+}
+
+.dialog_wrap {
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-panel);
+}
+
+.dialog_title_bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg);
+}
+
+.dialog_title {
+  display: flex;
+  flex-direction: column;
+}
+
+.dialog_des {
+  opacity: 0.3;
+  font-size: var(--font-size-xs);
+}
+
+.dialog_txt {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.dialog_button_bar {
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing-sm);
+}
+
+.dialog_between {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.dialog_form {
+  padding: var(--spacing-sm) var(--spacing-lg);
+}
+
+.dialog_between .dialog_form {
+  flex: 1;
+}
+
+.dialog_bar {
+  display: flex;
+  justify-content: flex-start;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm);
+}
+
+.dialog_bar .danger {
+  background-color: var(--color-error-500);
+  color: var(--color-static-white);
+}
+
+/* ---------- 卡片 ---------- */
+.card {
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-card);
+}
+
+/* 只加内描边，不动背景 */
+.bsborder {
+  box-shadow: none;
+}
+
+/* 顶部渐隐遮罩 */
+.linear-cover {
+  background: linear-gradient(180deg, var(--color-bg-glass) 10%, var(--color-bg-primary) 100%);
+}
+
+.desc {
+  margin: var(--spacing-xs) 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-tertiary);
+}
+
+/* ---------- 文本按钮 ---------- */
+.text-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--component-input-height);
+  padding: 0 var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  background-color: var(--button-bg-default);
+  color: var(--color-text-link);
+  font-size: var(--font-size-xs);
+  cursor: pointer;
+  transition: background-color var(--transition-base) var(--transition-ease);
+}
+
+.text-button:hover {
+  background-color: var(--button-bg-default-hover);
+}
+
+.text-button-lg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-sm);
+  background-color: var(--button-bg-default);
+}
+
+/* ---------- 设置表单（label + 控件） ---------- */
+.label-input {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm);
+  color: var(--color-text-primary);
+}
+
+.label-input label {
+  padding: var(--spacing-xs);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-tertiary);
+}
+
+.label-input input,
+.label-input button,
+.label-input select {
+  display: flex;
+  align-items: center;
+  height: var(--input-height);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.set_form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.set_form p {
+  padding-bottom: var(--spacing-lg);
+}
+
+.set_item {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: var(--font-size-lg);
+}
+
+.set_item span {
+  display: flex;
+  justify-content: space-between;
+}
+
+.set_item span label {
+  font-size: var(--font-size-xs);
+}
+
+.set_item span p {
+  margin: var(--spacing-xs) 0 0;
+  opacity: 0.3;
+  font-size: var(--font-size-xs);
+}
+
+/* ---------- 空状态 ---------- */
+.empty-state,
+.empty-tip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: var(--font-size-xs);
+  opacity: 0.5;
+}
+
+/* ---------- 悬停展开的提示块 ---------- */
+.remind-tag {
+  position: relative;
+}
+
+.remind-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: var(--z-raised);
+  display: none;
+  width: 300px;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-card);
+  font-size: var(--font-size-xs);
+}
+
+.remind-tag:hover .remind-content {
+  display: block;
+}
+
+/* ---------- 坐标工具面板（app-earth 遗留命名） ---------- */
+.coordinate-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.coordinate-tools {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  width: fit-content;
+  padding: var(--spacing-xs);
+  margin: var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-glass);
+  backdrop-filter: var(--backdrop-blur);
+  -webkit-backdrop-filter: var(--backdrop-blur);
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--transition-base) var(--transition-ease);
+}
+
+.coordinate-tools:hover {
+  background-color: var(--color-bg-elevated);
+}
+
+/* ---------- 加载态 ---------- */
+.loading-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: var(--layout-main-height);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-lg);
+}
+
+.loading-svg {
+  stroke: var(--color-primary-500);
+  stroke-width: 2;
+  fill: none;
+}
+
+.loading-svg path {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: draw 2s ease-out forwards;
+}
+
+/* ---------- 警告文字 ---------- */
+.warning-text {
+  font-size: var(--font-size-xs);
+  color: var(--color-warning-500);
+}
+
+/* ---------- 顶栏按钮族（hbtn） ----------
+   门户 / 后台顶栏复用；槽位里自定义按钮也走这套类，
+   避免各组件 scoped 各拷一份。 */
+.hbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.25rem;
+  padding: 0 var(--spacing-md);
+  border: var(--border-width) solid var(--color-border-primary);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: inherit;
+  font-size: var(--font-size-sm);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--transition-base) var(--transition-ease),
+    border-color var(--transition-base) var(--transition-ease),
+    background-color var(--transition-base) var(--transition-ease),
+    opacity var(--transition-base) var(--transition-ease);
+}
+
+.hbtn:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-border-hover);
+}
+
+.hbtn.solid {
+  background: var(--color-primary-bg);
+  border-color: var(--color-border-hover);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+}
+
+.hbtn.solid:hover {
+  background: var(--color-primary-bg-strong);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.hbtn.plain {
+  border-color: transparent;
+  padding-left: var(--spacing-sm);
+  padding-right: var(--spacing-sm);
+}
+
+.hbtn.quit {
+  padding: 0 var(--spacing-md);
+  background: transparent;
+}
+
+.hbtn.quit:hover {
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+/* 当前位置标记（如个人中心按钮已在列表视图） */
+.hbtn_on {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+  border-color: var(--color-border-hover);
+}
+
+/* ---------- 可悬停卡片（统一 hover 反馈） ----------
+   默认一圈透明 outline 占位；hover 时主色轮廓亮起、阴影加深，
+   同时一圈轮廓从贴边外扩到 10px、透明度 1 → 0 消散。
+   需要悬停反馈的列表卡 / 素材卡直接挂 .card-hover，不再各写一套 hover。 */
+.card-hover {
+  position: relative;
+  outline: 1.5px solid transparent;
+  outline-offset: 0;
+  transition:
+    outline-color var(--transition-fast) var(--transition-ease),
+    box-shadow var(--transition-fast) var(--transition-ease),
+    background-color var(--transition-fast) var(--transition-ease);
+}
+
+.card-hover:hover {
+  outline-color: var(--color-primary-600, var(--color-primary));
+  box-shadow: var(--shadow-base);
+  animation: card-hover-ring var(--transition-base) var(--transition-ease);
+}
+
+/* 扩散环：贴边(offset 0) → 外扩 10px，透明度 1 → 0 */
+@keyframes card-hover-ring {
+  0% {
+    outline-width: 1.5px;
+    outline-offset: 0;
+    outline-color: rgba(var(--color-primary-rgb, 28, 109, 106), 1);
+  }
+  100% {
+    outline-width: 1.5px;
+    outline-offset: 10px;
+    outline-color: rgba(var(--color-primary-rgb, 28, 109, 106), 0);
+  }
+}

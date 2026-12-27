@@ -1,0 +1,18 @@
+<footer class="doc-footer">
+  <div class="doc-footer__inner">
+    <div class="doc-footer__brand-block">
+      <div class="doc-footer__brand">
+        <span class="doc-brand__mark" aria-hidden="true">{{ .Site.Params.brand.mark | default "j" }}</span>
+        <span>{{ .Site.Params.brand.name | default "jeminw" }} {{ .Site.Params.brand.sub | default "操作文档" }}</span>
+      </div>
+      <p class="doc-footer__desc">
+        {{ .Site.Params.brand.footerDesc | default "节点式 AI 创作工作台 · 生成 / 编辑 / 后期一体化。本文档随产品迭代，部分界面与文案以当前实际版本为准。" }}
+      </p>
+    </div>
+    <div class="doc-footer__meta">
+      <span>{{ .Site.Params.brand.footerVersion | default "文档版本 v0.1（草稿）" }}</span>
+      <span>© {{ now.Year }} {{ .Site.Params.brand.copyrightName | default "jeminw" }}</span>
+      <a href="{{ .Site.Params.appURL | default "http://localhost:5180" }}" target="_blank" rel="noopener">前往工作台 ↗</a>
+    </div>
+  </div>
+</footer>

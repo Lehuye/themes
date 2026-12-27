@@ -1,0 +1,475 @@
+/* ============================================================================
+   base.css —— 重置 + 元素级默认样式
+   只允许出现「元素选择器」和极少数全局状态类；组件类一律进 components.css。
+   ============================================================================ */
+
+/* ---------- 字体 ---------- */
+/* Zpix：真正含中日韩字形的像素字体（12px 网格，只在 12 的倍数上最干净） */
+@font-face {
+  font-family: 'zpix';
+  src: url('/fonts/zpix.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'jexel';
+  /* 仓库里只有 jexel.woff（public/fonts/）。原来还引了 woff2 / ttf，
+     但这两个文件不存在，每次构建都会报 unresolved、运行时也是 404 白跑一次请求。 */
+  src: url('/fonts/jexel.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- 重置 ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  outline: none;
+  list-style: none;
+  font-family: var(--font-family-base);
+  touch-action: manipulation;
+}
+
+html,
+body {
+  min-height: var(--layout-window-height);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  position: relative;
+  user-select: none;
+  font-family: var(--font-family-base);
+}
+
+body {
+  /* 与系统圆角匹配；整页是否滚动由各业务页自己决定 */
+  border-radius: var(--radius-xl);
+}
+
+/* ---------- 窗口拖拽区 ---------- */
+.drag {
+  -webkit-app-region: drag;
+}
+
+.no_drag,
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* ---------- 滚动条：全站唯一一处定义 ----------
+   组件里不要再写 ::-webkit-scrollbar / scrollbar-width / scrollbar-color。
+   规则：
+   1. 只有容器内容溢出（overflow: auto 且滚得动）才出现滚动条，不溢出时完全没有，
+      所以不要给容器写 overflow: scroll；
+   2. 滑块默认隐去（透明），**鼠标悬到滚动条上才显色**，移出即隐；悬到滑块上再深一档。
+      和站点首页（/welcome）的自绘条行为保持一致；
+   3. 轨道始终透明，视觉上只有中间的滑块，不会在内容边上多一条灰带。
+   要改全局观感，只改下面这几个值（--scrollbar-size 决定粗细）。
+   颜色走主题变量，深浅主题自动跟随。
+
+   注意：这里是原生滚动条，Windows 上会占 6px 布局宽度。需要「完全不占宽」的主滚动区
+   用 components/common/ScrollFrame.vue（自绘浮层），不要再给那个容器写原生条样式。 */
+:root {
+  --scrollbar-size: 6px;
+  --scrollbar-thumb: var(--color-scrollbar-thumb);
+  --scrollbar-thumb-hover: var(--color-text-tertiary);
+  /* 轨道始终透明：视觉上只留中间滑块，内容边上不铺灰带 */
+  --scrollbar-track: transparent;
+  --scrollbar-track-hover: transparent;
+}
+
+/* Firefox 专用：Chrome 一旦吃到 scrollbar-width/color 就会丢掉下面 ::-webkit-scrollbar
+   的自定义样式（Chrome 121+ 的行为），所以只在「不支持 webkit 伪元素」的浏览器里写。 */
+@supports not selector(::-webkit-scrollbar) {
+  :root {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+  }
+}
+
+::-webkit-scrollbar {
+  width: var(--scrollbar-size);
+  height: var(--scrollbar-size);
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--scrollbar-track);
+}
+
+/* 平时滑块隐去：鼠标进入所在滚动容器才浮出，移出窗口即隐；悬到滑块上再深一档 */
+::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-radius: var(--radius-full);
+  transition: background-color var(--transition-fast) var(--transition-ease);
+}
+
+:hover::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+}
+
+:hover::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-corner {
+  background-color: transparent;
+}
+
+/* ---------- 动画 ---------- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 透明度呼吸（点位标注、状态灯用） */
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* 强呼吸，接近闪烁 */
+@keyframes breathing {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.1;
+  }
+}
+
+/* 描线动画（loading-svg） */
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* 电波扩散（upload_button） */
+@keyframes wave {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+/* ---------- 文本层级 ---------- */
+h1 {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-primary);
+}
+
+h2 {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-primary);
+}
+
+h3 {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+sup {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+}
+
+p {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+  color: var(--color-text-primary);
+}
+
+blockquote {
+  font-size: var(--font-size-sm);
+  font-style: italic;
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text-secondary);
+}
+
+pre {
+  background-color: var(--color-bg-input);
+  border-radius: var(--radius-sm);
+  overflow: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-base) var(--transition-ease);
+}
+
+a:hover,
+a:active {
+  color: var(--color-text-primary);
+}
+
+/* ---------- 语义容器 ---------- */
+/* section 不再带全局滚动与内边距：页面自己决定排版，避免每个 section 都被塞进
+   padding + overflow-y:auto，导致页面里出现多层嵌套滚动条。 */
+section {
+  position: relative;
+  z-index: var(--z-raised);
+}
+
+/* 需要旧默认行为的段落容器（内边距 + 自身滚动）时，显式挂 .ui-section */
+.ui-section {
+  overflow-y: auto;
+}
+
+main {
+  min-height: var(--layout-main-height);
+  overflow-y: auto;
+  position: relative;
+}
+
+/* ---------- 表单控件 ---------- */
+input,
+button,
+select,
+textarea {
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-input);
+  border: var(--border-width) solid var(--color-border-primary);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-base);
+  font-family: inherit;
+  transition: border-color var(--transition-base) var(--transition-ease),
+    background-color var(--transition-base) var(--transition-ease),
+    box-shadow var(--transition-base) var(--transition-ease);
+}
+
+/*
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--color-border-hover);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  box-shadow: 0 0 0 var(--border-width) var(--color-focus-ring);
+}
+*/
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-text-placeholder);
+}
+
+textarea {
+  width: 100%;
+  height: 80px;
+  padding: var(--spacing-sm);
+  resize: vertical;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--button-bg-secondary);
+  color: var(--button-text-secondary);
+  border: var(--border-width) solid var(--button-border-color);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-base) var(--transition-ease),
+    border-color var(--transition-base) var(--transition-ease),
+    transform var(--transition-base) var(--transition-ease),
+    box-shadow var(--transition-base) var(--transition-ease);
+}
+
+button:hover {
+  background-color: var(--button-bg-secondary-hover);
+  border-color: var(--button-border-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ---------- 表格 ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border: var(--border-width) solid var(--color-border-primary);
+  overflow: hidden;
+}
+
+thead {
+  height: 2.5rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+tbody {
+  font-size: var(--font-size-xs);
+}
+
+tr {
+  height: var(--component-item-height);
+  transition: background-color var(--transition-fast) var(--transition-ease);
+}
+
+tr:hover {
+  background-color: var(--color-hover-bg);
+}
+
+td {
+  color: var(--color-text-secondary);
+  padding: 0 var(--spacing-sm);
+}
+
+th {
+  border: var(--border-width) solid var(--color-border-secondary);
+  padding: var(--spacing-sm) var(--spacing-md);
+  text-align: left;
+  color: var(--color-text-tertiary);
+}
+
+/* ---------- 分割线 ---------- */
+hr {
+  position: relative;
+  border: none;
+  border-top: var(--border-width) solid var(--color-divider);
+  margin: var(--spacing-xl) 0 var(--spacing-md);
+  overflow: visible;
+}
+
+/* ---------- 图标容器 ---------- */
+/* 全局让 <i> 成为图标的居中盒子；svg 尺寸由 .icon_* 类控制 */
+i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- 轻量 tooltip：<b>文字<span>提示</span></b> ---------- */
+b {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+b span {
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-tooltip);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-normal);
+  box-shadow: var(--shadow-base);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-slow) var(--transition-ease),
+    transform var(--transition-slow) var(--transition-ease);
+}
+
+b:hover span {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(-4px);
+}
+
+/* ---------- 全局状态类 ---------- */
+/* 入场淡入 */
+.is {
+  opacity: 0;
+  animation: fadeIn 1s ease-out forwards;
+}
+
+/* 透明度呼吸 */
+.breathing {
+  animation: breathing 1s ease-in-out infinite;
+}
+
+/* 选中态：内描边，不改变盒子尺寸 */
+.selected {
+  box-shadow: inset 0 0 0 var(--border-width) var(--color-border-focus);
+  box-sizing: border-box;
+}
+
+/* 禁用态（非 button 元素用） */
+.disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* 悬停底 */
+.hover {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color var(--transition-slow) var(--transition-ease);
+}
+
+.hover:hover {
+  background-color: var(--color-hover-bg-light);
+}
+
+/* 文本可选 */
+.user-select {
+  user-select: text;
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+/* 保持比例铺满 */
+.objectFit {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}

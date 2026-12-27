@@ -1,0 +1,129 @@
+/* ============================================================================
+   utilities.css —— 单属性工具类
+   原则：一个类只做一件事，值全部来自令牌；禁止在这里写 !important 之外的复合样式。
+   ============================================================================ */
+
+/* ---------- 光标 ---------- */
+.auto { cursor: auto; }
+.default { cursor: default; }
+.none { cursor: none; }
+.pointer { cursor: pointer; }
+.wait { cursor: wait; }
+.progress { cursor: progress; }
+.grab { cursor: grab; }
+.grabbing { cursor: grabbing; }
+.move { cursor: move; }
+.copy { cursor: copy; }
+.alias { cursor: alias; }
+.help { cursor: help; }
+.cell { cursor: cell; }
+.crosshair { cursor: crosshair; }
+.text { cursor: text; }
+.not-allowed { cursor: not-allowed; }
+.inherit { cursor: inherit; }
+.initial { cursor: initial; }
+.unset { cursor: unset; }
+
+/* 调整尺寸（分栏 / 手柄） */
+.col-resize { cursor: col-resize; }
+.e-resize { cursor: e-resize; }
+.se-resize { cursor: se-resize; }
+.w-resize { cursor: w-resize; }
+
+/* ---------- 字号 ---------- */
+.fontsize-xs {
+  font-size: var(--font-size-xs);
+}
+
+.fontsize-sm {
+  font-size: var(--font-size-sm);
+}
+
+.fontsize-md {
+  font-size: var(--font-size-base);
+}
+
+.fontsize-lg {
+  font-size: var(--font-size-lg);
+}
+
+/* ---------- 间距 ---------- */
+.gap-sm {
+  gap: var(--spacing-sm);
+}
+
+.gap-md {
+  gap: var(--spacing-md);
+}
+
+.gap-lg {
+  gap: var(--spacing-lg);
+}
+
+.padding-sm {
+  padding: var(--spacing-sm);
+}
+
+.padding-md {
+  padding: var(--spacing-md);
+}
+
+.padding-lg {
+  padding: var(--spacing-lg);
+}
+
+/* ---------- 弹性排列 ---------- */
+.spacebetween,
+.justifyright,
+.align-center,
+.flexrow,
+.flexcolumn {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+.spacebetween {
+  justify-content: space-between;
+}
+
+.justifyright {
+  justify-content: flex-end;
+}
+
+.align-center {
+  align-items: center;
+}
+
+.flexrow {
+  flex-direction: row;
+}
+
+.flexcolumn {
+  flex-direction: column;
+}
+
+/* ---------- 文本 ---------- */
+.texthover:hover {
+  color: var(--color-text-link-hover);
+  cursor: pointer;
+}
+
+.hrText::after,
+.hrlabel::after {
+  content: attr(data-text);
+  position: absolute;
+  left: var(--spacing-sm);
+  bottom: var(--spacing-xs);
+  z-index: var(--z-raised);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+}
+
+/* ---------- 镜像 ---------- */
+.fliph {
+  transform: rotateY(180deg);
+}
+
+.flipv {
+  transform: rotateX(180deg);
+}

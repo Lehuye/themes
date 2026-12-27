@@ -1,0 +1,243 @@
+/* ============================================================================
+   theme-gold.css —— 暖金主题（金 / 银 / 黑，非默认；默认是 theme-morandi-light.css）
+   键名顺序与 theme-morandi-light.css、theme-dark.css、theme-light.css 严格一致，新增颜色必须四边同时加。
+   主色 = 金 #d4af37；Info = 银 #c8ccd4；底色 = 暖调近黑（带棕红余温）。
+   ============================================================================ */
+:root[theme="gold"] {
+  /* ---------- 灰阶基础（旧 --bg-* 保留兼容） ---------- */
+  --bg-100: #000000;
+  --bg-90: #0b0907;
+  --bg-80: #14100c;
+  --bg-70: #1a1511;
+  --bg-60: #1c1712;
+  --bg-50: #14100c;
+  --bg-40: #3a3128;
+  --bg-30: #4a3f33;
+  --bg-20: #6e6153;
+  --bg-10: #a89b88;
+
+  /* ---------- 背景（暖调近黑，给金色留底） ---------- */
+  --color-bg-primary: #0b0907;
+  --color-bg-secondary: #14100c;
+  --color-bg-tertiary: #1a1511;
+  --color-bg-elevated: #221b15;
+  --color-bg-overlay: rgba(0, 0, 0, 0.74);
+  --color-bg-backdrop: rgba(0, 0, 0, 0.56);
+  --color-bg-glass: rgba(20, 16, 12, 0.72);
+  --color-bg-card: rgba(26, 21, 16, 0.84);
+  --color-bg-panel: rgba(24, 19, 15, 0.94);
+  --color-bg-input: #120e0a;
+  --color-bg-hover: rgba(212, 175, 55, 0.13);
+  --color-bg-default: #100c09;
+  --color-bg-container: var(--color-bg-panel);
+  --color-bg-disabled: #16110d;
+  --color-bg-selected: rgba(212, 175, 55, 0.16);
+
+  /* ---------- 文本（暖象牙白，不用冷白） ---------- */
+  --color-text-primary: #f0e9dc;
+  --color-text-secondary: #b8a78f;
+  --color-text-tertiary: #8a7a64;
+  --color-text-disabled: #4a4136;
+  --color-text-inverse: #1a1206;
+  --color-text-link: #d4af37;
+  --color-text-link-hover: #f0cf6a;
+  --color-text-input: #cbbba1;
+  --color-text-placeholder: #6e6153;
+  --color-text-content: #91826c;
+  --color-text-description: #6e6153;
+  --color-text-detail: #6e6153;
+
+  /* ---------- 边框（金色细线，黑底上像描金） ---------- */
+  --color-border-primary: rgba(212, 175, 55, 0.16);
+  --color-border-strong: rgba(212, 175, 55, 0.28);
+  --color-border-secondary: rgba(212, 175, 55, 0.08);
+  --color-border-tertiary: rgba(255, 245, 225, 0.05);
+  --color-border-focus: rgba(212, 175, 55, 0.55);
+  --color-border-hover: rgba(212, 175, 55, 0.38);
+  --color-border-active: var(--color-primary);
+  --color-border-disabled: rgba(255, 245, 225, 0.05);
+
+  /* ---------- 默认灰（暖棕灰，不用冷灰） ---------- */
+  --color-default-50: #0e0b08;
+  --color-default-100: #14100c;
+  --color-default-200: #201a14;
+  --color-default-300: #2b241c;
+  --color-default-400: #3a3128;
+  --color-default-500: #4a3f33;
+  --color-default-600: #61543f;
+  --color-default-700: #7a6b52;
+  --color-default-800: #a89b88;
+  --color-default-900: #d8cdb9;
+
+  /* ---------- Primary 金 Gold ---------- */
+  --color-primary: #d4af37;
+  --color-primary-rgb: 212, 175, 55;
+  --color-primary-50: #1b1509;
+  --color-primary-100: #241c0d;
+  --color-primary-200: #2e2411;
+  --color-primary-300: #6b5417;
+  --color-primary-400: #a8871f;
+  --color-primary-500: #d4af37;
+  --color-primary-600: #e0bf55;
+  --color-primary-700: #ecd07c;
+  --color-primary-800: #f4e2a8;
+  --color-primary-900: #faf1cf;
+  --color-primary-bg: rgba(212, 175, 55, 0.12);
+  --color-primary-bg-light: rgba(212, 175, 55, 0.08);
+  --color-primary-bg-strong: rgba(212, 175, 55, 0.22);
+  --color-primary-hover: rgba(212, 175, 55, 0.16);
+  /* 引导 / 新建入口卡浅底：比普通卡更明显的主色 tint */
+  --color-primary-soft: rgba(212, 175, 55, 0.18);
+  --color-primary-soft-hover: rgba(212, 175, 55, 0.26);
+
+  /* ---------- Success 绿（压饱和，避免抢金） ---------- */
+  --color-success-50: #16241a;
+  --color-success-100: #1a2c1f;
+  --color-success-200: #1f3524;
+  --color-success-300: #2f6b3c;
+  --color-success-400: #3f8a4c;
+  --color-success-500: #6abf7a;
+  --color-success-600: #85cd93;
+  --color-success-700: #9dd9a9;
+  --color-success-800: #bfe6c6;
+  --color-success-900: #dcf3e0;
+  --color-success-bg: rgba(106, 191, 122, 0.12);
+  --color-success-bg-light: rgba(106, 191, 122, 0.08);
+  --color-success-bg-strong: rgba(106, 191, 122, 0.2);
+  --color-success-hover: rgba(106, 191, 122, 0.15);
+
+  /* ---------- Warning 橙（拉向 28° 橙，和 45° 金拉开色相，避免和金标混淆） ---------- */
+  --color-warning-50: #2a1a0c;
+  --color-warning-100: #382310;
+  --color-warning-200: #462c14;
+  --color-warning-300: #a85e1c;
+  --color-warning-400: #c9741f;
+  --color-warning-500: #e8873a;
+  --color-warning-600: #ef9f5f;
+  --color-warning-700: #f3b583;
+  --color-warning-800: #f7cfae;
+  --color-warning-900: #fbe6d2;
+  --color-warning-bg: rgba(232, 135, 58, 0.12);
+  --color-warning-bg-light: rgba(232, 135, 58, 0.08);
+  --color-warning-bg-strong: rgba(232, 135, 58, 0.2);
+  --color-warning-hover: rgba(232, 135, 58, 0.15);
+
+  /* ---------- Error 红（偏砖红，压亮度） ---------- */
+  --color-error-50: #2e1311;
+  --color-error-100: #3a1715;
+  --color-error-200: #461b18;
+  --color-error-300: #9c332e;
+  --color-error-400: #b8443e;
+  --color-error-500: #d9534f;
+  --color-error-600: #e06d69;
+  --color-error-700: #e88e8a;
+  --color-error-800: #f0b3b0;
+  --color-error-900: #f8d8d6;
+  --color-error-bg: rgba(217, 83, 79, 0.12);
+  --color-error-bg-light: rgba(217, 83, 79, 0.08);
+  --color-error-bg-strong: rgba(217, 83, 79, 0.2);
+  --color-error-hover: rgba(217, 83, 79, 0.15);
+  --color-danger: var(--color-error-500);
+
+  /* ---------- Info 银 Silver（金银黑里的“银”，冷调中性金属） ---------- */
+  --color-info-50: #16171a;
+  --color-info-100: #1d1f23;
+  --color-info-200: #25282d;
+  --color-info-300: #5c6169;
+  --color-info-400: #8f959e;
+  --color-info-500: #c8ccd4;
+  --color-info-600: #d5d8de;
+  --color-info-700: #e0e3e7;
+  --color-info-800: #ebedf0;
+  --color-info-900: #f5f6f8;
+  --color-info-bg: rgba(200, 204, 212, 0.12);
+  --color-info-bg-light: rgba(200, 204, 212, 0.08);
+  --color-info-bg-strong: rgba(200, 204, 212, 0.2);
+  --color-info-hover: rgba(200, 204, 212, 0.15);
+
+  /* ---------- Neutral（暖灰阶） ---------- */
+  --color-neutral-50: #1a1712;
+  --color-neutral-100: #2a251d;
+  --color-neutral-200: #3a3329;
+  --color-neutral-300: #4a4136;
+  --color-neutral-400: #6e6153;
+  --color-neutral-500: #8a7a64;
+  --color-neutral-600: #a89b88;
+  --color-neutral-700: #c4b8a5;
+  --color-neutral-800: #ddd3c3;
+  --color-neutral-900: #f0e9dc;
+
+  /* ---------- 状态 ---------- */
+  --color-hover-bg: rgba(212, 175, 55, 0.18);
+  --color-hover-bg-light: rgba(212, 175, 55, 0.08);
+  --color-hover-bg-strong: rgba(212, 175, 55, 0.28);
+  --color-active-bg: rgba(212, 175, 55, 0.32);
+  --color-focus-ring: rgba(212, 175, 55, 0.32);
+  --color-selected-bg: rgba(212, 175, 55, 0.16);
+  --color-static-white: #ffffff;
+  --color-surface: var(--color-bg-elevated);
+  --color-disabled: var(--color-text-disabled);
+  --color-disabled-bg: var(--color-bg-disabled);
+
+  /* ---------- 阴影（暖黑影） ---------- */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.32);
+  --shadow-base: 0 1px 3px 0 rgba(0, 0, 0, 0.42), 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md:
+    0 4px 6px -1px rgba(0, 0, 0, 0.5), 0 2px 4px -1px rgba(0, 0, 0, 0.4);
+  --shadow-lg:
+    0 10px 15px -3px rgba(0, 0, 0, 0.6), 0 4px 6px -2px rgba(0, 0, 0, 0.5);
+  --shadow-xl:
+    0 20px 25px -5px rgba(0, 0, 0, 0.7), 0 10px 10px -5px rgba(0, 0, 0, 0.6);
+
+  /* ---------- 滚动条 / 分割线 ---------- */
+  --color-scrollbar-thumb: rgba(212, 175, 55, 0.3);
+  --color-scrollbar-track: transparent;
+  --color-scrollbar-track-hover: rgba(212, 175, 55, 0.07);
+  --color-divider: rgba(212, 175, 55, 0.14);
+  --color-hr: rgba(212, 175, 55, 0.12);
+
+  /* ---------- 按钮（深色毛玻璃底 + 金色字，描金细边） ---------- */
+  --button-blur: blur(12px) saturate(150%);
+  --button-bg-default: rgba(255, 245, 225, 0.06);
+  --button-bg-default-hover: rgba(255, 245, 225, 0.11);
+  --button-text-default: var(--color-text-primary);
+  --button-bg-primary: rgba(212, 175, 55, 0.1);
+  --button-bg-primary-hover: rgba(212, 175, 55, 0.2);
+  --button-text-primary: var(--color-primary);
+  --button-border-primary: rgba(212, 175, 55, 0.38);
+  --button-border-primary-hover: rgba(212, 175, 55, 0.66);
+  --button-bg-active-primary: rgba(212, 175, 55, 0.26);
+  --button-bg-secondary: rgba(255, 245, 225, 0.05);
+  --button-bg-secondary-hover: rgba(255, 245, 225, 0.09);
+  --button-text-secondary: var(--color-text-secondary);
+  --button-bg-success: rgba(106, 191, 122, 0.1);
+  --button-bg-success-hover: rgba(106, 191, 122, 0.2);
+  --button-text-success: var(--color-success-700);
+  --button-bg-warning: rgba(232, 168, 60, 0.1);
+  --button-bg-warning-hover: rgba(232, 168, 60, 0.2);
+  --button-text-warning: var(--color-warning-700);
+  --button-bg-error: rgba(217, 83, 79, 0.1);
+  --button-bg-error-hover: rgba(217, 83, 79, 0.2);
+  --button-text-error: var(--color-error-800);
+  --button-border-color: var(--color-border-primary);
+  --button-border-hover: var(--color-border-hover);
+
+  /* ---------- 图标 ---------- */
+  --color-icon-primary: #f0e9dc;
+  --color-icon-secondary: #a89b88;
+  --color-icon-disabled: #4a4136;
+  --icon-color: var(--color-icon-primary);
+
+  /* ---------- 强调色 ---------- */
+  --color-accent: #d4af37;
+  --color-accent-hover: #b8962b;
+  --color-accent-rgb: 212, 175, 55;
+  --color-orange: rgb(228, 135, 5);
+
+  /* ---------- 会员金（付费区专用，横跨主题不跟主色走） ---------- */
+  --color-gold-100: #f3e3b8;
+  --color-gold-600: #b08a2e;
+  --color-gold-700: #8a6a1e;
+  --color-gold-ink: #1a1206;
+  --color-gold-rgb: 176, 138, 46;
+}

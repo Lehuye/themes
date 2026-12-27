@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="zh-CN" theme="morandi-light">
+  {{ partial "head.html" . }}
+  <body class="doc-body">
+    {{ partial "doc-header.html" . }}
+    {{ block "main" . }}{{ end }}
+    {{ partial "doc-footer.html" . }}
+    {{ $docjs := resources.Get "js/doc.js" | minify | fingerprint }}
+    <script src="{{ $docjs.RelPermalink }}" defer></script>
+  </body>
+</html>

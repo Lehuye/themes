@@ -1,0 +1,195 @@
+/* ============================================================================
+   layout.css —— 页面骨架与容器类
+   命名约定：容器用 camelCase（历史沿用），修饰块用 `__`。
+   ============================================================================ */
+
+/* ---------- 平台标记：挂在 body 或根节点上，只改布局变量 ---------- */
+.browser,
+.electron,
+.phone {
+  --layout-nav-height: var(--component-item-height);
+  --layout-main-height: calc(
+    var(--layout-window-height) - var(--layout-header-height) - var(--layout-footer-height)
+  );
+}
+
+.electron {
+  --layout-electron-bar-height: var(--component-item-height);
+}
+
+/* ---------- 路由页骨架：两类页面 ----------
+   所有路由页都渲染在 App.vue 的 .page-shell 里，body 是 overflow:hidden，
+   所以「整页滚动」只能由这层 shell 提供。
+
+   一类「可滚动」：默认就是这个。shell 高度锁在一屏，内容比一屏长就整页滚，
+   页内不要再自己写死 height，最多写 min-height。业务页（列表 / 表单 / 后台）都归这类。
+
+   二类「锁定」：页面本身永远不许滚，只能内部面板各自滚。
+   画布型 app（knowledge / draw / media 位图 / earth 地图 / excel …）加
+   .page-shell--locked（路由 meta.layout = "fixed" 自动挂上）。 */
+.page-shell {
+  height: var(--layout-window-height);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.page-shell--locked {
+  overflow: hidden;
+}
+
+/* ---------- 左右分栏 ---------- */
+.containerBox {
+  display: flex;
+  height: var(--layout-main-height);
+}
+
+.leftBox {
+  flex: 1;
+  padding: var(--spacing-2xl);
+  overflow-y: auto;
+}
+
+.rightBox {
+  position: relative;
+  left: 0;
+  background-color: var(--color-bg-primary);
+}
+
+/* 分栏拖拽条 */
+.divider {
+  width: 5px;
+  background-color: var(--color-bg-tertiary);
+  cursor: col-resize;
+  position: relative;
+  transition: background-color var(--transition-base) var(--transition-ease);
+}
+
+.divider:hover {
+  background-color: var(--color-border-hover);
+}
+
+/* ---------- 底部悬浮工具条 ---------- */
+.tool_bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-sm);
+  max-width: calc(100% - var(--spacing-lg));
+  padding: var(--spacing-xs);
+  border: var(--border-width) solid var(--color-border-primary);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-glass);
+  backdrop-filter: var(--backdrop-blur);
+  -webkit-backdrop-filter: var(--backdrop-blur);
+  font-size: var(--font-size-xs);
+  z-index: var(--z-toolbar);
+}
+
+.tool_group {
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-secondary);
+  overflow: hidden;
+}
+
+.tool_item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  min-width: var(--component-item-height);
+  min-height: var(--component-item-height);
+  padding: 0 var(--spacing-sm);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: background-color var(--transition-fast) var(--transition-ease),
+    color var(--transition-fast) var(--transition-ease);
+}
+
+.tool_item:hover {
+  background-color: var(--color-hover-bg-light);
+  color: var(--color-text-primary);
+}
+
+.tool_item.active {
+  background-color: var(--color-primary-bg-strong);
+  color: var(--color-text-primary);
+}
+
+.tool_item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 图标随文字一起收起时用（默认隐藏，由父级决定是否展示） */
+.tool_item span {
+  display: none;
+}
+
+.tool_remind {
+  display: none;
+  font-size: var(--font-size-xs);
+}
+
+.tool_item .tool_remind {
+  display: block;
+}
+
+/* ---------- 右上角浮动按钮（电波扩散） ---------- */
+.upload_button {
+  position: fixed;
+  right: var(--spacing-xl);
+  top: calc(var(--home-header-height) + var(--spacing-xl));
+  z-index: var(--z-sticky);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-lg);
+}
+
+.upload_button::before,
+.upload_button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: var(--border-width-thick) solid currentColor;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.upload_button:hover::before {
+  animation: wave 1.2s ease-out infinite;
+}
+
+.upload_button:hover::after {
+  animation: wave 1.2s ease-out infinite;
+  animation-delay: 0.6s;
+}
+
+/* ---------- 响应式断点（全项目统一：1280 / 1024 / 640） ---------- */
+@media (max-width: 1024px) {
+  .leftBox {
+    padding: var(--spacing-lg);
+  }
+}
+
+@media (max-width: 640px) {
+  .containerBox {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .leftBox {
+    padding: var(--spacing-md);
+  }
+
+  /* 右上角浮动上传按钮在手机上正好压在 tab 栏上，改成右下角 FAB */
+  .upload_button {
+    right: calc(var(--spacing-md) + env(safe-area-inset-right, 0px));
+    top: auto;
+    bottom: calc(var(--spacing-lg) + env(safe-area-inset-bottom, 0px));
+    padding: var(--spacing-md);
+    border-radius: 50%;
+  }
+}
