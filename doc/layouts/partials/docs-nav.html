@@ -1,23 +1,68 @@
 {{ $current := . }}
 {{ $pages := where .Site.RegularPages "Section" "docs" }}
-<aside class="doc-sidebar" aria-label="文档章节导航">
-  <div class="doc-sidebar__title">文档章节</div>
-  <nav class="doc-sidebar__nav">
-    <ul class="doc-nav">
-      {{ range $pages.ByWeight }}
-        <li class="doc-nav__item">
-          <a
-            class="doc-nav__link{{ if eq .RelPermalink $current.RelPermalink }} is-active{{ end }}"
-            href="{{ .RelPermalink }}"
+<aside class="doc-sidebar" data-doc-sidebar aria-label="文档章节导航">
+  <button
+    class="doc-sidebar__title doc-sidebar__toggle"
+    type="button"
+    data-doc-sidebar-toggle
+    aria-expanded="false"
+    aria-controls="docSidebarBody"
+  >
+    <span>文档章节</span>
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <div class="doc-sidebar__body" id="docSidebarBody">
+    <nav class="doc-sidebar__nav">
+      <ul class="doc-nav">
+        {{ range $pages.ByWeight }}
+          {{ $page := . }}
+          {{ $isCurrent := eq $page.RelPermalink $current.RelPermalink }}
+          {{ $toc := replaceRE `\s+id="TableOfContents"` "" $page.TableOfContents }}
+          {{ $toc = replaceRE `href="#` (printf `href="%s#` $page.RelPermalink) $toc }}
+          {{ $hasToc := findRE `<a\s` $toc }}
+          <li
+            class="doc-nav__item{{ if $isCurrent }} is-current is-open{{ end }}"
+            data-doc-nav-item="{{ $page.RelPermalink }}"
+            data-chapter="{{ $page.Params.chapter }}"
           >
-            {{ with .Params.chapter }}<span class="doc-nav__index">{{ . }}</span>{{ end }}
-            <span class="doc-nav__label">{{ .Title }}</span>
-          </a>
-        </li>
-      {{ end }}
-    </ul>
-  </nav>
-  <div class="doc-sidebar__foot">
-    <a class="doc-sidebar__all" href="{{ "/docs/" | relURL }}">文档总览 →</a>
+            <div class="doc-nav__row">
+              <a
+                class="doc-nav__link{{ if $isCurrent }} is-active{{ end }}"
+                href="{{ $page.RelPermalink }}"
+                title="{{ with $page.Params.chapter }}{{ . }} {{ end }}{{ $page.Title }}"
+              >
+                {{ with $page.Params.chapter }}<span class="doc-nav__index">{{ . }}</span>{{ end }}
+                <span class="doc-nav__label">{{ $page.Title }}</span>
+              </a>
+              {{ if $hasToc }}
+                <button
+                  class="doc-nav__toggle"
+                  type="button"
+                  data-doc-nav-toggle
+                  aria-expanded="{{ if $isCurrent }}true{{ else }}false{{ end }}"
+                  aria-controls="doc-nav-sub-{{ $page.File.UniqueID }}"
+                  aria-label="展开或收起《{{ $page.Title }}》的二级标题"
+                >
+                  <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              {{ end }}
+            </div>
+            {{ if $hasToc }}
+              <div class="doc-nav__sub doc-nav__sub-toc" id="doc-nav-sub-{{ $page.File.UniqueID }}">
+                {{ $toc | safeHTML }}
+              </div>
+            {{ end }}
+          </li>
+        {{ end }}
+      </ul>
+    </nav>
+    <div class="doc-sidebar__foot">
+      <a class="doc-sidebar__all" href="{{ "/docs/" | relURL }}" title="文档总览">文档总览 →</a>
+    </div>
   </div>
 </aside>

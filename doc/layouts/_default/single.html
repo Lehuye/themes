@@ -4,7 +4,7 @@
     {{ partial "docs-nav.html" . }}
   </div>
 
-  <article class="doc-layout__article">
+  <article class="doc-layout__article" data-chapter="{{ .Params.chapter }}">
     <nav class="doc-breadcrumb" aria-label="面包屑">
       <a href="{{ "/" | relURL }}">首页</a>
       <span class="doc-breadcrumb__sep">/</span>
@@ -14,6 +14,12 @@
     </nav>
 
     <header class="doc-page-head">
+      {{- $chapterRaw := .Params.chapter | default "" -}}
+      {{- $chapterNum := $chapterRaw | strings.TrimPrefix "0" | int -}}
+      {{- $chapterCN := slice "一" "二" "三" "四" "五" "六" "七" "八" "九" -}}
+      {{- if $chapterNum }}
+      <div class="doc-page-chapter">第{{ index $chapterCN (sub $chapterNum 1) }}章</div>
+      {{- end }}
       <h1>{{ .Title }}</h1>
       {{ with .Description }}<p class="doc-page-desc">{{ . }}</p>{{ end }}
       <div class="doc-page-meta">
@@ -23,7 +29,7 @@
       </div>
     </header>
 
-    <div class="doc-content markdown-body">
+    <div class="doc-content markdown-body" style="--doc-chapter: {{ $chapterNum }};">
       {{ .Content }}
     </div>
 

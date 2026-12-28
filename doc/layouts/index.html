@@ -12,7 +12,7 @@
       </div>
       <ul class="doc-hero__points">
         {{ $points := .Site.Params.home.points }}
-        {{ if not $points }}{{ $points = slice "六类创作节点" "画布连线编排" "后端统一计费" "本地优先存储" }}{{ end }}
+        {{ if not $points }}{{ $points = slice "六类创作节点" "画布连线编排" "统一计费" "本地优先保存" }}{{ end }}
         {{ range $points }}
         <li>{{ . }}</li>
         {{ end }}
