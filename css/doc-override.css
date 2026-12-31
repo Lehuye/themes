@@ -520,6 +520,24 @@ body.doc-body {
   padding: 0;
 }
 
+.doc-nav__group {
+  margin: 10px 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doc-nav__group-title {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-text-tertiary);
+}
+
+.doc-nav__item.is-grouped > .doc-nav__row .doc-nav__link {
+  padding-left: 24px;
+}
+
 .doc-nav__link {
   display: flex;
   align-items: baseline;

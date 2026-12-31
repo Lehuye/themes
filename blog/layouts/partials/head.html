@@ -2,19 +2,123 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>
-    {{ if .IsHome }}
-      {{ .Site.Title }} | {{ .Site.Params.slogan }}
+  {{/* ---------- 标题 ---------- */}}
+  {{ $siteTitle := .Site.Title }}
+  {{ $title := "" }}
+  {{ if .IsHome }}
+    {{ with .Site.Params.slogan }}
+      {{ $title = printf "%s | %s" $siteTitle . }}
     {{ else }}
-      {{ .Title }} | {{ .Site.Title }}
+      {{ $title = $siteTitle }}
     {{ end }}
-  </title>
+  {{ else }}
+    {{ $title = printf "%s | %s" .Title $siteTitle }}
+  {{ end }}
+  <title>{{ $title }}</title>
 
-  <meta name="description" content="{{ if .IsHome }}{{ .Site.Params.description | plainify | truncate 256 }}{{ else }}{{ .Description | default .Summary | plainify | truncate 256 }}{{ end }}">
-  <meta name="keywords" content="{{ if .IsHome }}{{ with .Site.Params.keywords }}{{ delimit . ", " }}{{ end }}{{ else }}{{ with .Params.keywords }}{{ delimit . ", " }}{{ end }}{{ end }}">
+  {{/* ---------- 描述：首页用站点描述；文章描述为空或模板占位符时回退正文摘要 ---------- */}}
+  {{ $desc := "" }}
+  {{ if .IsHome }}
+    {{ $desc = .Site.Params.description }}
+  {{ else }}
+    {{ $desc = .Description }}
+    {{ if or (not $desc) (eq $desc "I am description") }}
+      {{ $desc = .Summary }}
+    {{ end }}
+  {{ end }}
+  {{ if $desc }}
+    {{ $desc = $desc | plainify | replaceRE `\s+` " " | strings.TrimSpace | truncate 200 }}
+  {{ end }}
+  {{ with $desc }}
+    <meta name="description" content="{{ . }}">
+  {{ end }}
+
+  {{/* ---------- 关键词与文章标签 ---------- */}}
+  {{ if .IsHome }}
+    {{ with .Site.Params.keywords }}
+      <meta name="keywords" content="{{ delimit . ", " }}">
+    {{ end }}
+  {{ else }}
+    {{ with .Params.keywords }}
+      <meta name="keywords" content="{{ delimit . ", " }}">
+    {{ end }}
+    {{ with .Params.tags }}
+      <meta property="article:tag" content="{{ delimit . ", " }}">
+    {{ end }}
+  {{ end }}
   <meta name="author" content="{{ .Site.Params.author }}">
-  {{ with .Params.tags }}
-    <meta property="article:tag" content="{{ delimit . ", " }}">
+
+  {{/* ---------- 受限内容不进索引 ---------- */}}
+  {{ if .Params.protect }}
+    <meta name="robots" content="noindex,nofollow">
+  {{ end }}
+
+  {{/* ---------- 规范化链接 ---------- */}}
+  <link rel="canonical" href="{{ .Permalink }}">
+
+  {{/* ---------- 多语言互声明 ---------- */}}
+  {{ range .AllTranslations }}
+    <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+  {{ end }}
+  {{ $xDefault := index (where .AllTranslations "Lang" "zh") 0 }}
+  {{ with $xDefault }}
+    <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+  {{ else }}
+    <link rel="alternate" hreflang="x-default" href="{{ "/" | absURL }}">
+  {{ end }}
+
+  {{/* ---------- Open Graph / Twitter ---------- */}}
+  <meta property="og:site_name" content="{{ $siteTitle }}">
+  <meta property="og:title" content="{{ $title }}">
+  {{ with $desc }}
+    <meta property="og:description" content="{{ . | plainify | truncate 200 }}">
+  {{ end }}
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:locale" content="{{ if eq .Language.Lang "zh" }}zh_CN{{ else }}en_US{{ end }}">
+  {{ with .Params.image }}
+    <meta property="og:image" content="{{ . | absURL }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="{{ . | absURL }}">
+  {{ else }}
+    <meta name="twitter:card" content="summary">
+  {{ end }}
+  <meta name="twitter:title" content="{{ $title }}">
+  {{ with $desc }}
+    <meta name="twitter:description" content="{{ . | plainify | truncate 200 }}">
+  {{ end }}
+
+  {{/* ---------- 结构化数据 ---------- */}}
+  {{ if .IsHome }}
+    <script type="application/ld+json">
+      {{ dict
+        "@context" "https://schema.org"
+        "@type" "WebSite"
+        "name" $siteTitle
+        "url" .Site.BaseURL
+        "description" .Site.Params.description
+      | jsonify | safeJS }}
+    </script>
+  {{ else if and .IsPage (eq .Section "posts") }}
+    {{ $modified := .Lastmod }}
+    {{ if $modified.IsZero }}{{ $modified = .Date }}{{ end }}
+    {{ $ld := dict
+      "@context" "https://schema.org"
+      "@type" "BlogPosting"
+      "headline" .Title
+      "description" ($desc | plainify | truncate 200)
+      "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+      "dateModified" ($modified.Format "2006-01-02T15:04:05Z07:00")
+      "author" (dict "@type" "Person" "name" (.Params.author | default .Site.Params.author))
+      "publisher" (dict "@type" "Organization" "name" $siteTitle)
+      "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+    }}
+    {{ with .Params.image }}
+      {{ $ld = merge $ld (dict "image" (. | absURL)) }}
+    {{ end }}
+    <script type="application/ld+json">
+      {{ $ld | jsonify | safeJS }}
+    </script>
   {{ end }}
 
   <!-- CSS -->
@@ -33,10 +137,9 @@
   <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
 
   <!-- Tailwind Config -->
-  <!-- 2. 再配置 tailwind.config（darkMode 放外层） -->
   <script>
     tailwind.config = {
-      darkMode: 'class', // 关键，必须在这
+      darkMode: 'class',
       theme: {
         extend: {
           colors: {
@@ -49,7 +152,7 @@
             inter: ["Inter", "system-ui", "sans-serif"],
           },
         },
-      }
+      },
     }
   </script>
 

@@ -17,16 +17,25 @@
   <div class="doc-sidebar__body" id="docSidebarBody">
     <nav class="doc-sidebar__nav">
       <ul class="doc-nav">
+        {{ $lastGroup := "" }}
         {{ range $pages.ByWeight }}
           {{ $page := . }}
+          {{ $group := $page.Params.navGroup | default "" }}
+          {{ if and $group (ne $group $lastGroup) }}
+            <li class="doc-nav__group" data-doc-nav-group="{{ $group }}">
+              <span class="doc-nav__group-title">{{ $group }}</span>
+            </li>
+          {{ end }}
+          {{ $lastGroup = $group }}
           {{ $isCurrent := eq $page.RelPermalink $current.RelPermalink }}
           {{ $toc := replaceRE `\s+id="TableOfContents"` "" $page.TableOfContents }}
           {{ $toc = replaceRE `href="#` (printf `href="%s#` $page.RelPermalink) $toc }}
           {{ $hasToc := findRE `<a\s` $toc }}
           <li
-            class="doc-nav__item{{ if $isCurrent }} is-current is-open{{ end }}"
+            class="doc-nav__item{{ if $group }} is-grouped{{ end }}{{ if $isCurrent }} is-current is-open{{ end }}"
             data-doc-nav-item="{{ $page.RelPermalink }}"
             data-chapter="{{ $page.Params.chapter }}"
+            data-nav-group="{{ $group }}"
           >
             <div class="doc-nav__row">
               <a
